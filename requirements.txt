@@ -1,0 +1,10 @@
+# PyTorch is installed separately, because Windows needs the version for graphics cards from PyTorch's own address:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu132
+numpy
+scipy
+numba
+scikit-learn
+tifffile
+imagecodecs
+h5py
+psutil

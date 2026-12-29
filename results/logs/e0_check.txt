@@ -1,0 +1,14 @@
+
+===== e0_check   2026-12-29 21:49   code not committed   
+1  qmcan softmax look-ahead 8: strip by strip differs by 4.8e-07, unseen lines change the result by 0.0e+00   ok
+1  qmcan relu    look-ahead 8: strip by strip differs by 4.8e-07, unseen lines change the result by 0.0e+00   ok
+1  qmcan softmax look-ahead 0: strip by strip differs by 4.8e-07, unseen lines change the result by 0.0e+00   ok
+1  cnn   softmax look-ahead 8: strip by strip differs by 2.4e-07, unseen lines change the result by 0.0e+00   ok
+2  CCSDS 123: 5.77 bits per value, lossless: ok
+3  linear stage, potsdam, normal: 44.60 dB (expected 44.60), 0.91 degrees   ok
+3  linear stage, potsdam, dark: 38.48 dB (expected 38.48), 1.57 degrees   ok
+3  linear stage, indian_pines, normal: 38.80 dB (expected 38.80), 1.50 degrees   ok
+3  linear stage, indian_pines, dark: 34.20 dB (expected 34.20), 2.15 degrees   ok
+
+Everything works on this computer.
+saved results\e0\check.json

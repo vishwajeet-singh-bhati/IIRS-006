@@ -1,0 +1,52 @@
+
+===== e4_smoke   2026-12-29 21:49   code not committed   --preset smoke
+training scenes: indian_pines, salinas, pavia_u 
+validation: pavia_u 
+test: potsdam
+  prepared indian_pines, draw 1 of 1
+  prepared salinas, draw 1 of 1
+  prepared pavia_u, draw 1 of 1
+qmcan_16x2_60steps_batch2_seed0: 17k weights, 48k multiply-adds per pixel, 3 training scenes x noise mixtures, on cuda
+  step      4  loss 0.2227  error left on validation 0.998  800 ms per step, 1 min to go
+  step      8  loss 0.2320  error left on validation 0.995  426 ms per step, 0 min to go
+  step     12  loss 0.2253  error left on validation 0.991  302 ms per step, 0 min to go
+  step     16  loss 0.2276  error left on validation 0.987  240 ms per step, 0 min to go
+  step     20  loss 0.2286  error left on validation 0.981  203 ms per step, 0 min to go
+  step     24  loss 0.2571  error left on validation 0.977  178 ms per step, 0 min to go
+  step     28  loss 0.2272  error left on validation 0.973  161 ms per step, 0 min to go
+  step     32  loss 0.2451  error left on validation 0.968  148 ms per step, 0 min to go
+  step     36  loss 0.2115  error left on validation 0.963  137 ms per step, 0 min to go
+  step     40  loss 0.2297  error left on validation 0.959  129 ms per step, 0 min to go
+  step     44  loss 0.2090  error left on validation 0.957  122 ms per step, 0 min to go
+  step     48  loss 0.2267  error left on validation 0.955  117 ms per step, 0 min to go
+  step     52  loss 0.2187  error left on validation 0.954  112 ms per step, 0 min to go
+  step     56  loss 0.2284  error left on validation 0.954  108 ms per step, 0 min to go
+  step     60  loss 0.2274  error left on validation 0.954  105 ms per step, 0 min to go
+  largest memory use 0.1 GB
+  potsdam   normal  linear 44.38  network 44.35 (-0.03)  INT8 44.35  angle 0.929 -> 0.931  error left 1.008
+  potsdam   dark    linear 38.46  network 38.62 (+0.16)  INT8 38.62  angle 1.573 -> 1.557  error left 0.957
+  potsdam   faults  linear 42.43  network 42.44 (+0.02)  INT8 42.44  angle 0.938 -> 0.940  error left 0.994
+  potsdam   mixed   linear 37.09  network 37.06 (-0.03)  INT8 37.06  angle 2.952 -> 2.974  error left 1.012
+saved results\smoke\qmcan_16x2_60steps_batch2_seed0.json
+cnn_16x2_60steps_batch2_seed0: 24k weights, 47k multiply-adds per pixel, 3 training scenes x noise mixtures, on cuda
+  step      4  loss 0.2227  error left on validation 0.999  244 ms per step, 0 min to go
+  step      8  loss 0.2323  error left on validation 0.995  134 ms per step, 0 min to go
+  step     12  loss 0.2255  error left on validation 0.992  96 ms per step, 0 min to go
+  step     16  loss 0.2278  error left on validation 0.988  78 ms per step, 0 min to go
+  step     20  loss 0.2286  error left on validation 0.982  66 ms per step, 0 min to go
+  step     24  loss 0.2576  error left on validation 0.976  59 ms per step, 0 min to go
+  step     28  loss 0.2275  error left on validation 0.973  54 ms per step, 0 min to go
+  step     32  loss 0.2450  error left on validation 0.964  49 ms per step, 0 min to go
+  step     36  loss 0.2106  error left on validation 0.962  46 ms per step, 0 min to go
+  step     40  loss 0.2288  error left on validation 0.956  44 ms per step, 0 min to go
+  step     44  loss 0.2086  error left on validation 0.952  42 ms per step, 0 min to go
+  step     48  loss 0.2238  error left on validation 0.951  40 ms per step, 0 min to go
+  step     52  loss 0.2179  error left on validation 0.950  38 ms per step, 0 min to go
+  step     56  loss 0.2265  error left on validation 0.949  37 ms per step, 0 min to go
+  step     60  loss 0.2262  error left on validation 0.948  36 ms per step, 0 min to go
+  largest memory use 0.4 GB
+  potsdam   normal  linear 44.38  network 44.30 (-0.08)  INT8 44.30  angle 0.929 -> 0.936  error left 1.030
+  potsdam   dark    linear 38.46  network 38.61 (+0.15)  INT8 38.61  angle 1.573 -> 1.557  error left 0.958
+  potsdam   faults  linear 42.43  network 42.42 (-0.01)  INT8 42.42  angle 0.938 -> 0.945  error left 1.002
+  potsdam   mixed   linear 37.09  network 36.99 (-0.10)  INT8 36.99  angle 2.952 -> 3.018  error left 1.040
+saved results\smoke\cnn_16x2_60steps_batch2_seed0.json

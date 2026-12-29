@@ -1,0 +1,212 @@
+{
+ "indian_pines": {
+  "lines": 145,
+  "pixels": 145,
+  "bands": 200,
+  "bands_in_file": 200,
+  "sensor": "AVIRIS",
+  "role": "train",
+  "snr": 164,
+  "nm": [
+   400,
+   2500
+  ],
+  "brightness": 2652,
+  "seconds": 0.5
+ },
+ "salinas": {
+  "lines": 512,
+  "pixels": 217,
+  "bands": 204,
+  "bands_in_file": 204,
+  "sensor": "AVIRIS",
+  "role": "train",
+  "snr": 203,
+  "nm": [
+   400,
+   2500
+  ],
+  "brightness": 1196,
+  "seconds": 0.6
+ },
+ "pavia_u": {
+  "lines": 610,
+  "pixels": 340,
+  "bands": 103,
+  "bands_in_file": 103,
+  "sensor": "ROSIS",
+  "role": "train",
+  "snr": 202,
+  "nm": [
+   430,
+   860
+  ],
+  "brightness": 1389,
+  "seconds": 0.5
+ },
+ "potsdam": {
+  "lines": 200,
+  "pixels": 305,
+  "bands": 202,
+  "bands_in_file": 224,
+  "sensor": "EnMAP",
+  "role": "test",
+  "snr": 142,
+  "nm": [
+   445,
+   2393
+  ],
+  "brightness": 1623,
+  "seconds": 0.5
+ },
+ "pavia_c": {
+  "lines": 1096,
+  "pixels": 715,
+  "bands": 99,
+  "bands_in_file": 102,
+  "sensor": "ROSIS",
+  "role": "train",
+  "snr": 158,
+  "nm": [
+   443,
+   860
+  ],
+  "brightness": 1127,
+  "seconds": 3.0
+ },
+ "ksc": {
+  "lines": 512,
+  "pixels": 614,
+  "bands": 163,
+  "bands_in_file": 176,
+  "sensor": "AVIRIS",
+  "role": "train",
+  "snr": 95,
+  "nm": [
+   412,
+   2404
+  ],
+  "brightness": 97,
+  "seconds": 2.8
+ },
+ "cuprite": {
+  "lines": 512,
+  "pixels": 614,
+  "bands": 198,
+  "bands_in_file": 224,
+  "sensor": "AVIRIS",
+  "role": "train",
+  "snr": 274,
+  "nm": [
+   428,
+   2472
+  ],
+  "brightness": 2700,
+  "seconds": 3.2
+ },
+ "dc_mall": {
+  "lines": 1280,
+  "pixels": 307,
+  "bands": 185,
+  "bands_in_file": 191,
+  "sensor": "HYDICE",
+  "role": "train",
+  "snr": 118,
+  "nm": [
+   400,
+   2358
+  ],
+  "brightness": 2074,
+  "seconds": 2.3
+ },
+ "dioni": {
+  "lines": 1376,
+  "pixels": 250,
+  "bands": 164,
+  "bands_in_file": 176,
+  "sensor": "Hyperion",
+  "role": "train",
+  "snr": 85,
+  "nm": [
+   426,
+   2361
+  ],
+  "brightness": 1459,
+  "seconds": 1.8
+ },
+ "loukia": {
+  "lines": 945,
+  "pixels": 249,
+  "bands": 160,
+  "bands_in_file": 176,
+  "sensor": "Hyperion",
+  "role": "train",
+  "snr": 79,
+  "nm": [
+   426,
+   2339
+  ],
+  "brightness": 1479,
+  "seconds": 1.2
+ },
+ "erato": {
+  "lines": 1632,
+  "pixels": 241,
+  "bands": 164,
+  "bands_in_file": 176,
+  "sensor": "Hyperion",
+  "role": "train",
+  "snr": 81,
+  "nm": [
+   426,
+   2350
+  ],
+  "brightness": 1543,
+  "seconds": 1.9
+ },
+ "nefeli": {
+  "lines": 772,
+  "pixels": 249,
+  "bands": 163,
+  "bands_in_file": 176,
+  "sensor": "Hyperion",
+  "role": "val",
+  "snr": 76,
+  "nm": [
+   426,
+   2350
+  ],
+  "brightness": 1321,
+  "seconds": 1.0
+ },
+ "kirki": {
+  "lines": 1626,
+  "pixels": 245,
+  "bands": 168,
+  "bands_in_file": 176,
+  "sensor": "Hyperion",
+  "role": "train",
+  "snr": 83,
+  "nm": [
+   426,
+   2372
+  ],
+  "brightness": 1497,
+  "seconds": 2.0
+ },
+ "botswana": {
+  "lines": 1476,
+  "pixels": 256,
+  "bands": 144,
+  "bands_in_file": 145,
+  "sensor": "Hyperion",
+  "role": "test",
+  "snr": 78,
+  "nm": [
+   426,
+   2381
+  ],
+  "brightness": 1761,
+  "seconds": 2.2
+ }
+}

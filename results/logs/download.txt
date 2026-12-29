@@ -1,0 +1,191 @@
+
+===== download   2026-12-29 21:48   code not committed   
+1158 MB in 14 files, into D:\IIRS-006-experiments\data
+
+  Indian_pines_corrected.mat  1 MB of 6
+  Indian_pines_corrected.mat  2 MB of 6
+  Indian_pines_corrected.mat  3 MB of 6
+  Indian_pines_corrected.mat  4 MB of 6
+  Indian_pines_corrected.mat  5 MB of 6
+  Indian_pines_corrected.mat  6 MB of 6
+  Indian_pines_gt.mat  0 MB of 0
+  indian_pines: fine
+  Salinas_corrected.mat  1 MB of 27
+  Salinas_corrected.mat  3 MB of 27
+  Salinas_corrected.mat  6 MB of 27
+  Salinas_corrected.mat  8 MB of 27
+  Salinas_corrected.mat  12 MB of 27
+  Salinas_corrected.mat  14 MB of 27
+  Salinas_corrected.mat  17 MB of 27
+  Salinas_corrected.mat  19 MB of 27
+  Salinas_corrected.mat  22 MB of 27
+  Salinas_corrected.mat  24 MB of 27
+  Salinas_corrected.mat  27 MB of 27
+  Salinas_gt.mat  0 MB of 0
+  salinas: fine
+  PaviaU.mat  1 MB of 35
+  PaviaU.mat  4 MB of 35
+  PaviaU.mat  7 MB of 35
+  PaviaU.mat  10 MB of 35
+  PaviaU.mat  15 MB of 35
+  PaviaU.mat  18 MB of 35
+  PaviaU.mat  21 MB of 35
+  PaviaU.mat  25 MB of 35
+  PaviaU.mat  28 MB of 35
+  PaviaU.mat  31 MB of 35
+  PaviaU.mat  35 MB of 35
+  PaviaU_gt.mat  0 MB of 0
+  pavia_u: fine
+  enmap_potsdam.tif  1 MB of 29
+  enmap_potsdam.tif  3 MB of 29
+  enmap_potsdam.tif  6 MB of 29
+  enmap_potsdam.tif  9 MB of 29
+  enmap_potsdam.tif  13 MB of 29
+  enmap_potsdam.tif  16 MB of 29
+  enmap_potsdam.tif  18 MB of 29
+  enmap_potsdam.tif  21 MB of 29
+  enmap_potsdam.tif  24 MB of 29
+  enmap_potsdam.tif  27 MB of 29
+  enmap_potsdam.tif  29 MB of 29
+  potsdam: fine
+  Pavia.mat  1 MB of 130
+  Pavia.mat  14 MB of 130
+  Pavia.mat  26 MB of 130
+  Pavia.mat  40 MB of 130
+  Pavia.mat  52 MB of 130
+  Pavia.mat  65 MB of 130
+  Pavia.mat  79 MB of 130
+  Pavia.mat  91 MB of 130
+  Pavia.mat  104 MB of 130
+  Pavia.mat  117 MB of 130
+  Pavia.mat  130 MB of 130
+  pavia_c: fine
+  KSC_corrected.mat  1 MB of 57
+  KSC_corrected.mat  6 MB of 57
+  KSC_corrected.mat  12 MB of 57
+  KSC_corrected.mat  18 MB of 57
+  KSC_corrected.mat  23 MB of 57
+  KSC_corrected.mat  29 MB of 57
+  KSC_corrected.mat  35 MB of 57
+  KSC_corrected.mat  40 MB of 57
+  KSC_corrected.mat  46 MB of 57
+  KSC_corrected.mat  51 MB of 57
+  KSC_corrected.mat  57 MB of 57
+  ksc: fine
+  Cuprite_f970619t01p02_r02_sc03.a.rfl.mat  1 MB of 95
+  Cuprite_f970619t01p02_r02_sc03.a.rfl.mat  10 MB of 95
+  Cuprite_f970619t01p02_r02_sc03.a.rfl.mat  20 MB of 95
+  Cuprite_f970619t01p02_r02_sc03.a.rfl.mat  29 MB of 95
+  Cuprite_f970619t01p02_r02_sc03.a.rfl.mat  39 MB of 95
+  Cuprite_f970619t01p02_r02_sc03.a.rfl.mat  48 MB of 95
+  Cuprite_f970619t01p02_r02_sc03.a.rfl.mat  58 MB of 95
+  Cuprite_f970619t01p02_r02_sc03.a.rfl.mat  67 MB of 95
+  Cuprite_f970619t01p02_r02_sc03.a.rfl.mat  77 MB of 95
+  Cuprite_f970619t01p02_r02_sc03.a.rfl.mat  86 MB of 95
+  Cuprite_f970619t01p02_r02_sc03.a.rfl.mat  95 MB of 95
+  cuprite: fine
+  dc.tif  1 MB of 150
+  dc.tif  16 MB of 150
+  dc.tif  30 MB of 150
+  dc.tif  45 MB of 150
+  dc.tif  61 MB of 150
+  dc.tif  75 MB of 150
+  dc.tif  90 MB of 150
+  dc.tif  106 MB of 150
+  dc.tif  121 MB of 150
+  dc.tif  135 MB of 150
+  dc.tif  150 MB of 150
+  dc_mall: fine
+  Dioni.tif  1 MB of 121
+  Dioni.tif  13 MB of 121
+  Dioni.tif  25 MB of 121
+  Dioni.tif  37 MB of 121
+  Dioni.tif  49 MB of 121
+  Dioni.tif  61 MB of 121
+  Dioni.tif  73 MB of 121
+  Dioni.tif  85 MB of 121
+  Dioni.tif  98 MB of 121
+  Dioni.tif  109 MB of 121
+  Dioni.tif  121 MB of 121
+  dioni: fine
+  Loukia.tif  1 MB of 83
+  Loukia.tif  8 MB of 83
+  Loukia.tif  17 MB of 83
+  Loukia.tif  25 MB of 83
+  Loukia.tif  34 MB of 83
+  Loukia.tif  42 MB of 83
+  Loukia.tif  50 MB of 83
+  Loukia.tif  59 MB of 83
+  Loukia.tif  67 MB of 83
+  Loukia.tif  75 MB of 83
+  Loukia.tif  83 MB of 83
+  loukia: fine
+  Erato.tif  1 MB of 138
+  Erato.tif  15 MB of 138
+  Erato.tif  28 MB of 138
+  Erato.tif  42 MB of 138
+  Erato.tif  56 MB of 138
+  Erato.tif  70 MB of 138
+  Erato.tif  84 MB of 138
+  Erato.tif  98 MB of 138
+  Erato.tif  111 MB of 138
+  Erato.tif  125 MB of 138
+  Erato.tif  138 MB of 138
+  erato: fine
+  Nefeli.tif  1 MB of 68
+  Nefeli.tif  7 MB of 68
+  Nefeli.tif  14 MB of 68
+  Nefeli.tif  21 MB of 68
+  Nefeli.tif  27 MB of 68
+  Nefeli.tif  35 MB of 68
+  Nefeli.tif  41 MB of 68
+  Nefeli.tif  48 MB of 68
+  Nefeli.tif  55 MB of 68
+  Nefeli.tif  62 MB of 68
+  Nefeli.tif  68 MB of 68
+  nefeli: fine
+  Kirki.tif  1 MB of 140
+  Kirki.tif  15 MB of 140
+  Kirki.tif  28 MB of 140
+  Kirki.tif  43 MB of 140
+  Kirki.tif  57 MB of 140
+  Kirki.tif  70 MB of 140
+  Kirki.tif  85 MB of 140
+  Kirki.tif  99 MB of 140
+  Kirki.tif  112 MB of 140
+  Kirki.tif  127 MB of 140
+  Kirki.tif  140 MB of 140
+  kirki: fine
+  Botswana.mat  1 MB of 79
+  Botswana.mat  8 MB of 79
+  Botswana.mat  17 MB of 79
+  Botswana.mat  24 MB of 79
+  Botswana.mat  33 MB of 79
+  Botswana.mat  40 MB of 79
+  Botswana.mat  48 MB of 79
+  Botswana.mat  56 MB of 79
+  Botswana.mat  64 MB of 79
+  Botswana.mat  71 MB of 79
+  Botswana.mat  79 MB of 79
+  Botswana_gt.mat  0 MB of 0
+  botswana: fine
+
+| scene        | sensor   | used for | lines x pixels | bands      | signal / own noise | mean brightness |
+|--------------|----------|----------|----------------|------------|--------------------|-----------------|
+| indian_pines | AVIRIS   | train    | 145 x 145      | 200 of 200 | 164                | 2652            |
+| salinas      | AVIRIS   | train    | 512 x 217      | 204 of 204 | 203                | 1196            |
+| pavia_u      | ROSIS    | train    | 610 x 340      | 103 of 103 | 202                | 1389            |
+| potsdam      | EnMAP    | test     | 200 x 305      | 202 of 224 | 142                | 1623            |
+| pavia_c      | ROSIS    | train    | 1096 x 715     | 99 of 102  | 158                | 1127            |
+| ksc          | AVIRIS   | train    | 512 x 614      | 163 of 176 | 95                 | 97              |
+| cuprite      | AVIRIS   | train    | 512 x 614      | 198 of 224 | 274                | 2700            |
+| dc_mall      | HYDICE   | train    | 1280 x 307     | 185 of 191 | 118                | 2074            |
+| dioni        | Hyperion | train    | 1376 x 250     | 164 of 176 | 85                 | 1459            |
+| loukia       | Hyperion | train    | 945 x 249      | 160 of 176 | 79                 | 1479            |
+| erato        | Hyperion | train    | 1632 x 241     | 164 of 176 | 81                 | 1543            |
+| nefeli       | Hyperion | val      | 772 x 249      | 163 of 176 | 76                 | 1321            |
+| kirki        | Hyperion | train    | 1626 x 245     | 168 of 176 | 83                 | 1497            |
+| botswana     | Hyperion | test     | 1476 x 256     | 144 of 145 | 78                 | 1761            |
+saved results\scenes.json
+
+All scenes are ready.

@@ -1,0 +1,21 @@
+{
+ "good": true,
+ "linear": {
+  "potsdam_normal": [
+   44.603,
+   0.9112
+  ],
+  "potsdam_dark": [
+   38.476,
+   1.5688
+  ],
+  "indian_pines_normal": [
+   38.8,
+   1.5005
+  ],
+  "indian_pines_dark": [
+   34.196,
+   2.155
+  ]
+ }
+}
