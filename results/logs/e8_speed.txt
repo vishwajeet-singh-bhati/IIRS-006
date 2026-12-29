@@ -1,0 +1,15 @@
+
+===== e8_speed   2026-12-30 01:54   code 779c7a5   
+on NVIDIA RTX 2000 Ada Generation
+
+| network        | numbers | billion operations per line | ms per strip, median | 95%  | 99%  | longest | lines/s (99%) | MB kept between strips in INT8 |
+|----------------|---------|-----------------------------|----------------------|------|------|---------|---------------|--------------------------------|
+| qmcan 64 x 6   | 32 bit  | 1.70                        | 36.0                 | 36.9 | 37.5 | 40.3    | 213           | 2.94                           |
+| qmcan 64 x 6   | 16 bit  | 1.70                        | 26.4                 | 27.5 | 27.9 | 28.7    | 286           | 2.94                           |
+| cnn, same cost | 32 bit  | 1.74                        | 3.6                  | 4.9  | 6.1  | 6.9     | 1308          | 2.58                           |
+| cnn, same cost | 16 bit  | 1.74                        | 2.7                  | 3.6  | 5.6  | 6.1     | 1439          | 2.58                           |
+| qmcan 32 x 3   | 32 bit  | 0.32                        | 9.2                  | 10.1 | 10.5 | 10.8    | 762           | 0.76                           |
+| qmcan 32 x 3   | 16 bit  | 0.32                        | 9.6                  | 10.7 | 11.2 | 12.1    | 715           | 0.76                           |
+
+Needed: 230 lines/s for PRISMA-type data, 45.5 lines/s for HySIS with two passes (one per instrument), so 91.
+saved results\e8\speed_cuda.json

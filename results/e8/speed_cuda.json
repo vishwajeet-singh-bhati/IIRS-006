@@ -1,0 +1,65 @@
+{
+ "device": "NVIDIA RTX 2000 Ada Generation",
+ "runs": {
+  "qmcan 64 x 6, 32 bit": {
+   "ms": [
+    35.95,
+    36.93,
+    37.53,
+    40.33
+   ],
+   "gop_per_line": 1.7,
+   "numbers_kept_millions": 2.94
+  },
+  "qmcan 64 x 6, 16 bit": {
+   "ms": [
+    26.38,
+    27.47,
+    27.94,
+    28.67
+   ],
+   "gop_per_line": 1.7,
+   "numbers_kept_millions": 2.94
+  },
+  "cnn, same cost, 32 bit": {
+   "ms": [
+    3.58,
+    4.86,
+    6.12,
+    6.88
+   ],
+   "gop_per_line": 1.74,
+   "numbers_kept_millions": 2.58
+  },
+  "cnn, same cost, 16 bit": {
+   "ms": [
+    2.66,
+    3.65,
+    5.56,
+    6.15
+   ],
+   "gop_per_line": 1.74,
+   "numbers_kept_millions": 2.58
+  },
+  "qmcan 32 x 3, 32 bit": {
+   "ms": [
+    9.24,
+    10.1,
+    10.5,
+    10.77
+   ],
+   "gop_per_line": 0.32,
+   "numbers_kept_millions": 0.76
+  },
+  "qmcan 32 x 3, 16 bit": {
+   "ms": [
+    9.6,
+    10.73,
+    11.2,
+    12.09
+   ],
+   "gop_per_line": 0.32,
+   "numbers_kept_millions": 0.76
+  }
+ }
+}
