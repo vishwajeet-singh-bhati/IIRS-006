@@ -1,0 +1,263 @@
+{
+ "name": "cnn_64x6_30000steps_seed1",
+ "options": {
+  "net": "cnn",
+  "channels": 64,
+  "blocks": 6,
+  "heads": 4,
+  "kind": "softmax",
+  "tokens": 336,
+  "ahead": 8,
+  "conditioned": true,
+  "without": "",
+  "layers": 11
+ },
+ "plan": {
+  "steps": 30000,
+  "batch": 8,
+  "strips": 8,
+  "width": 64,
+  "rate": 0.001,
+  "seed": 1,
+  "draws": 6
+ },
+ "train": [
+  "indian_pines",
+  "salinas",
+  "pavia_u",
+  "pavia_c",
+  "ksc",
+  "cuprite",
+  "dc_mall",
+  "dioni",
+  "loukia",
+  "erato",
+  "kirki"
+ ],
+ "scores": {
+  "potsdam normal": {
+   "noisy": {
+    "psnr": 34.386,
+    "sam": 4.3627,
+    "ssim": 0.90677
+   },
+   "linear": {
+    "psnr": 44.376,
+    "sam": 0.929,
+    "ssim": 0.99211
+   },
+   "perfect": {
+    "psnr": 47.3,
+    "sam": 0.7539,
+    "ssim": 0.99574
+   },
+   "network": {
+    "psnr": 44.472,
+    "sam": 0.9528,
+    "ssim": 0.99243
+   },
+   "error_left": 0.9013,
+   "int8": {
+    "psnr": 44.426,
+    "sam": 0.9578,
+    "ssim": 0.99239
+   }
+  },
+  "potsdam dark": {
+   "noisy": {
+    "psnr": 24.311,
+    "sam": 16.0297,
+    "ssim": 0.63939
+   },
+   "linear": {
+    "psnr": 38.463,
+    "sam": 1.5726,
+    "ssim": 0.96903
+   },
+   "perfect": {
+    "psnr": 45.726,
+    "sam": 0.9382,
+    "ssim": 0.99329
+   },
+   "network": {
+    "psnr": 39.367,
+    "sam": 1.5089,
+    "ssim": 0.9756
+   },
+   "error_left": 0.7393,
+   "int8": {
+    "psnr": 39.328,
+    "sam": 1.5091,
+    "ssim": 0.97556
+   }
+  },
+  "potsdam faults": {
+   "noisy": {
+    "psnr": 32.003,
+    "sam": 5.2984,
+    "ssim": 0.88075
+   },
+   "linear": {
+    "psnr": 42.428,
+    "sam": 0.9382,
+    "ssim": 0.98974
+   },
+   "perfect": {
+    "psnr": 47.284,
+    "sam": 0.7555,
+    "ssim": 0.99582
+   },
+   "network": {
+    "psnr": 42.503,
+    "sam": 0.9601,
+    "ssim": 0.99019
+   },
+   "error_left": 0.9507,
+   "int8": {
+    "psnr": 42.473,
+    "sam": 0.9654,
+    "ssim": 0.99015
+   }
+  },
+  "potsdam mixed": {
+   "noisy": {
+    "psnr": 26.815,
+    "sam": 11.0654,
+    "ssim": 0.75855
+   },
+   "linear": {
+    "psnr": 37.092,
+    "sam": 2.9517,
+    "ssim": 0.95938
+   },
+   "perfect": {
+    "psnr": 41.46,
+    "sam": 1.9506,
+    "ssim": 0.97958
+   },
+   "network": {
+    "psnr": 38.204,
+    "sam": 2.4097,
+    "ssim": 0.96776
+   },
+   "error_left": 0.659,
+   "int8": {
+    "psnr": 38.188,
+    "sam": 2.4151,
+    "ssim": 0.96771
+   }
+  },
+  "botswana normal": {
+   "noisy": {
+    "psnr": 28.798,
+    "sam": 3.7742,
+    "ssim": 0.80646
+   },
+   "linear": {
+    "psnr": 37.284,
+    "sam": 1.103,
+    "ssim": 0.96669
+   },
+   "perfect": {
+    "psnr": 39.537,
+    "sam": 0.8707,
+    "ssim": 0.97717
+   },
+   "network": {
+    "psnr": 37.726,
+    "sam": 1.0356,
+    "ssim": 0.96897
+   },
+   "error_left": 0.7675,
+   "int8": {
+    "psnr": 37.705,
+    "sam": 1.0383,
+    "ssim": 0.96894
+   }
+  },
+  "botswana dark": {
+   "noisy": {
+    "psnr": 20.62,
+    "sam": 12.9921,
+    "ssim": 0.50681
+   },
+   "linear": {
+    "psnr": 33.676,
+    "sam": 1.673,
+    "ssim": 0.93539
+   },
+   "perfect": {
+    "psnr": 38.595,
+    "sam": 1.0184,
+    "ssim": 0.97471
+   },
+   "network": {
+    "psnr": 34.669,
+    "sam": 1.4538,
+    "ssim": 0.94634
+   },
+   "error_left": 0.7657,
+   "int8": {
+    "psnr": 34.631,
+    "sam": 1.4571,
+    "ssim": 0.94621
+   }
+  },
+  "botswana faults": {
+   "noisy": {
+    "psnr": 26.247,
+    "sam": 4.6098,
+    "ssim": 0.76397
+   },
+   "linear": {
+    "psnr": 36.442,
+    "sam": 1.111,
+    "ssim": 0.96139
+   },
+   "perfect": {
+    "psnr": 39.525,
+    "sam": 0.8714,
+    "ssim": 0.97704
+   },
+   "network": {
+    "psnr": 37.027,
+    "sam": 1.0413,
+    "ssim": 0.96533
+   },
+   "error_left": 0.7561,
+   "int8": {
+    "psnr": 37.008,
+    "sam": 1.0443,
+    "ssim": 0.9653
+   }
+  },
+  "botswana mixed": {
+   "noisy": {
+    "psnr": 22.564,
+    "sam": 9.8115,
+    "ssim": 0.65482
+   },
+   "linear": {
+    "psnr": 34.401,
+    "sam": 1.6358,
+    "ssim": 0.94606
+   },
+   "perfect": {
+    "psnr": 37.719,
+    "sam": 1.1875,
+    "ssim": 0.97096
+   },
+   "network": {
+    "psnr": 34.851,
+    "sam": 1.5143,
+    "ssim": 0.95443
+   },
+   "error_left": 0.8661,
+   "int8": {
+    "psnr": 34.828,
+    "sam": 1.5145,
+    "ssim": 0.95431
+   }
+  }
+ }
+}

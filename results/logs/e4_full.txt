@@ -1,0 +1,189 @@
+
+===== e4_full   2026-12-30 02:00   code 2c24770   --preset full
+training scenes: indian_pines, salinas, pavia_u, pavia_c, ksc, cuprite, dc_mall, dioni, loukia, erato, kirki 
+validation: nefeli 
+test: potsdam, botswana
+qmcan_64x6_30000steps_seed0: 391k weights, 849k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+  step   2000  loss 0.2389  error left on validation 0.689  321 ms per step, 150 min to go
+  step   4000  loss 0.2041  error left on validation 0.673  321 ms per step, 139 min to go
+  step   6000  loss 0.1958  error left on validation 0.643  321 ms per step, 128 min to go
+  step   8000  loss 0.1904  error left on validation 0.649  320 ms per step, 117 min to go
+  step  10000  loss 0.1877  error left on validation 0.640  320 ms per step, 107 min to go
+  step  12000  loss 0.1859  error left on validation 0.634  320 ms per step, 96 min to go
+  step  14000  loss 0.1824  error left on validation 0.632  320 ms per step, 85 min to go
+  step  16000  loss 0.1795  error left on validation 0.641  320 ms per step, 75 min to go
+  step  18000  loss 0.1777  error left on validation 0.634  320 ms per step, 64 min to go
+  step  20000  loss 0.1771  error left on validation 0.624  320 ms per step, 53 min to go
+  step  22000  loss 0.1762  error left on validation 0.627  320 ms per step, 43 min to go
+  step  24000  loss 0.1748  error left on validation 0.623  320 ms per step, 32 min to go
+  step  26000  loss 0.1747  error left on validation 0.619  320 ms per step, 21 min to go
+  step  28000  loss 0.1730  error left on validation 0.620  320 ms per step, 11 min to go
+  step  30000  loss 0.1731  error left on validation 0.619  320 ms per step, 0 min to go
+  largest memory use 3.4 GB
+  potsdam   normal  linear 44.38  network 44.70 (+0.32)  INT8 44.61  angle 0.929 -> 0.912  error left 0.812
+  potsdam   dark    linear 38.46  network 39.66 (+1.20)  INT8 39.54  angle 1.573 -> 1.473  error left 0.667
+  potsdam   faults  linear 42.43  network 42.69 (+0.26)  INT8 42.69  angle 0.938 -> 0.921  error left 0.899
+  potsdam   mixed   linear 37.09  network 38.31 (+1.22)  INT8 38.30  angle 2.952 -> 2.390  error left 0.626
+  botswana  normal  linear 37.28  network 37.87 (+0.59)  INT8 37.85  angle 1.103 -> 1.012  error left 0.708
+  botswana  dark    linear 33.68  network 35.12 (+1.45)  INT8 35.10  angle 1.673 -> 1.365  error left 0.681
+  botswana  faults  linear 36.44  network 37.15 (+0.70)  INT8 37.12  angle 1.111 -> 1.019  error left 0.719
+  botswana  mixed   linear 34.40  network 35.08 (+0.68)  INT8 35.06  angle 1.636 -> 1.453  error left 0.803
+saved results\e4\qmcan_64x6_30000steps_seed0.json
+cnn_64x6_30000steps_seed0: 436k weights, 868k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+  step   2000  loss 0.2523  error left on validation 0.727  19 ms per step, 9 min to go
+  step   4000  loss 0.2240  error left on validation 0.730  19 ms per step, 8 min to go
+  step   6000  loss 0.2159  error left on validation 0.706  19 ms per step, 8 min to go
+  step   8000  loss 0.2106  error left on validation 0.725  19 ms per step, 7 min to go
+  step  10000  loss 0.2088  error left on validation 0.701  19 ms per step, 6 min to go
+  step  12000  loss 0.2062  error left on validation 0.692  19 ms per step, 6 min to go
+  step  14000  loss 0.2035  error left on validation 0.692  19 ms per step, 5 min to go
+  step  16000  loss 0.2005  error left on validation 0.695  19 ms per step, 4 min to go
+  step  18000  loss 0.1986  error left on validation 0.687  19 ms per step, 4 min to go
+  step  20000  loss 0.1984  error left on validation 0.686  19 ms per step, 3 min to go
+  step  22000  loss 0.1979  error left on validation 0.682  19 ms per step, 3 min to go
+  step  24000  loss 0.1965  error left on validation 0.680  19 ms per step, 2 min to go
+  step  26000  loss 0.1965  error left on validation 0.677  19 ms per step, 1 min to go
+  step  28000  loss 0.1947  error left on validation 0.676  19 ms per step, 1 min to go
+  step  30000  loss 0.1948  error left on validation 0.676  19 ms per step, 0 min to go
+  largest memory use 3.4 GB
+  potsdam   normal  linear 44.38  network 44.50 (+0.12)  INT8 44.49  angle 0.929 -> 0.945  error left 0.892
+  potsdam   dark    linear 38.46  network 39.39 (+0.93)  INT8 39.35  angle 1.573 -> 1.505  error left 0.735
+  potsdam   faults  linear 42.43  network 42.53 (+0.10)  INT8 42.52  angle 0.938 -> 0.955  error left 0.943
+  potsdam   mixed   linear 37.09  network 38.17 (+1.08)  INT8 38.16  angle 2.952 -> 2.412  error left 0.667
+  botswana  normal  linear 37.28  network 37.73 (+0.45)  INT8 37.70  angle 1.103 -> 1.037  error left 0.759
+  botswana  dark    linear 33.68  network 34.77 (+1.09)  INT8 34.77  angle 1.673 -> 1.441  error left 0.733
+  botswana  faults  linear 36.44  network 36.97 (+0.53)  INT8 36.93  angle 1.111 -> 1.043  error left 0.778
+  botswana  mixed   linear 34.40  network 34.84 (+0.44)  INT8 34.82  angle 1.636 -> 1.510  error left 0.874
+saved results\e4\cnn_64x6_30000steps_seed0.json
+qmcan_64x6_30000steps_seed1: 391k weights, 849k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+  step   2000  loss 0.2355  error left on validation 0.672  320 ms per step, 149 min to go
+  step   4000  loss 0.2030  error left on validation 0.669  319 ms per step, 138 min to go
+  step   6000  loss 0.1951  error left on validation 0.653  319 ms per step, 128 min to go
+  step   8000  loss 0.1884  error left on validation 0.639  319 ms per step, 117 min to go
+  step  10000  loss 0.1870  error left on validation 0.642  319 ms per step, 106 min to go
+  step  12000  loss 0.1839  error left on validation 0.632  319 ms per step, 96 min to go
+  step  14000  loss 0.1825  error left on validation 0.632  319 ms per step, 85 min to go
+  step  16000  loss 0.1789  error left on validation 0.626  319 ms per step, 74 min to go
+  step  18000  loss 0.1773  error left on validation 0.626  318 ms per step, 64 min to go
+  step  20000  loss 0.1769  error left on validation 0.619  318 ms per step, 53 min to go
+  step  22000  loss 0.1759  error left on validation 0.621  318 ms per step, 42 min to go
+  step  24000  loss 0.1747  error left on validation 0.617  318 ms per step, 32 min to go
+  step  26000  loss 0.1732  error left on validation 0.620  318 ms per step, 21 min to go
+  step  28000  loss 0.1726  error left on validation 0.620  318 ms per step, 11 min to go
+  step  30000  loss 0.1720  error left on validation 0.621  318 ms per step, 0 min to go
+  largest memory use 3.4 GB
+  potsdam   normal  linear 44.38  network 44.71 (+0.33)  INT8 44.64  angle 0.929 -> 0.910  error left 0.812
+  potsdam   dark    linear 38.46  network 39.69 (+1.22)  INT8 39.56  angle 1.573 -> 1.474  error left 0.661
+  potsdam   faults  linear 42.43  network 42.68 (+0.26)  INT8 42.67  angle 0.938 -> 0.920  error left 0.902
+  potsdam   mixed   linear 37.09  network 38.26 (+1.17)  INT8 38.26  angle 2.952 -> 2.399  error left 0.638
+  botswana  normal  linear 37.28  network 37.87 (+0.59)  INT8 37.85  angle 1.103 -> 1.010  error left 0.714
+  botswana  dark    linear 33.68  network 35.10 (+1.43)  INT8 35.08  angle 1.673 -> 1.367  error left 0.682
+  botswana  faults  linear 36.44  network 37.13 (+0.69)  INT8 37.12  angle 1.111 -> 1.017  error left 0.728
+  botswana  mixed   linear 34.40  network 35.07 (+0.67)  INT8 35.06  angle 1.636 -> 1.452  error left 0.810
+saved results\e4\qmcan_64x6_30000steps_seed1.json
+cnn_64x6_30000steps_seed1: 436k weights, 868k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+  step   2000  loss 0.2497  error left on validation 0.727  19 ms per step, 9 min to go
+  step   4000  loss 0.2240  error left on validation 0.723  19 ms per step, 8 min to go
+  step   6000  loss 0.2170  error left on validation 0.709  19 ms per step, 8 min to go
+  step   8000  loss 0.2098  error left on validation 0.698  19 ms per step, 7 min to go
+  step  10000  loss 0.2086  error left on validation 0.699  19 ms per step, 6 min to go
+  step  12000  loss 0.2061  error left on validation 0.694  19 ms per step, 6 min to go
+  step  14000  loss 0.2047  error left on validation 0.692  19 ms per step, 5 min to go
+  step  16000  loss 0.2011  error left on validation 0.689  19 ms per step, 5 min to go
+  step  18000  loss 0.1995  error left on validation 0.681  19 ms per step, 4 min to go
+  step  20000  loss 0.1996  error left on validation 0.679  19 ms per step, 3 min to go
+  step  22000  loss 0.1981  error left on validation 0.678  19 ms per step, 3 min to go
+  step  24000  loss 0.1972  error left on validation 0.676  19 ms per step, 2 min to go
+  step  26000  loss 0.1954  error left on validation 0.675  19 ms per step, 1 min to go
+  step  28000  loss 0.1950  error left on validation 0.675  19 ms per step, 1 min to go
+  step  30000  loss 0.1944  error left on validation 0.674  19 ms per step, 0 min to go
+  largest memory use 3.4 GB
+  potsdam   normal  linear 44.38  network 44.47 (+0.10)  INT8 44.43  angle 0.929 -> 0.953  error left 0.901
+  potsdam   dark    linear 38.46  network 39.37 (+0.90)  INT8 39.33  angle 1.573 -> 1.509  error left 0.739
+  potsdam   faults  linear 42.43  network 42.50 (+0.08)  INT8 42.47  angle 0.938 -> 0.960  error left 0.951
+  potsdam   mixed   linear 37.09  network 38.20 (+1.11)  INT8 38.19  angle 2.952 -> 2.410  error left 0.659
+  botswana  normal  linear 37.28  network 37.73 (+0.44)  INT8 37.70  angle 1.103 -> 1.036  error left 0.767
+  botswana  dark    linear 33.68  network 34.67 (+0.99)  INT8 34.63  angle 1.673 -> 1.454  error left 0.766
+  botswana  faults  linear 36.44  network 37.03 (+0.59)  INT8 37.01  angle 1.111 -> 1.041  error left 0.756
+  botswana  mixed   linear 34.40  network 34.85 (+0.45)  INT8 34.83  angle 1.636 -> 1.514  error left 0.866
+saved results\e4\cnn_64x6_30000steps_seed1.json
+qmcan_64x6_30000steps_seed2: 391k weights, 849k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+  step   2000  loss 0.2363  error left on validation 0.691  320 ms per step, 149 min to go
+  step   4000  loss 0.2025  error left on validation 0.660  320 ms per step, 139 min to go
+  step   6000  loss 0.1946  error left on validation 0.646  320 ms per step, 128 min to go
+  step   8000  loss 0.1900  error left on validation 0.635  320 ms per step, 117 min to go
+  step  10000  loss 0.1859  error left on validation 0.644  320 ms per step, 107 min to go
+  step  12000  loss 0.1837  error left on validation 0.626  320 ms per step, 96 min to go
+  step  14000  loss 0.1822  error left on validation 0.627  320 ms per step, 85 min to go
+  step  16000  loss 0.1787  error left on validation 0.630  320 ms per step, 75 min to go
+  step  18000  loss 0.1782  error left on validation 0.624  320 ms per step, 64 min to go
+  step  20000  loss 0.1767  error left on validation 0.616  320 ms per step, 53 min to go
+  step  22000  loss 0.1754  error left on validation 0.618  320 ms per step, 43 min to go
+  step  24000  loss 0.1744  error left on validation 0.614  320 ms per step, 32 min to go
+  step  26000  loss 0.1736  error left on validation 0.613  320 ms per step, 21 min to go
+  step  28000  loss 0.1722  error left on validation 0.612  320 ms per step, 11 min to go
+  step  30000  loss 0.1735  error left on validation 0.612  320 ms per step, 0 min to go
+  largest memory use 3.4 GB
+  potsdam   normal  linear 44.38  network 44.72 (+0.34)  INT8 44.63  angle 0.929 -> 0.911  error left 0.802
+  potsdam   dark    linear 38.46  network 39.63 (+1.17)  INT8 39.53  angle 1.573 -> 1.468  error left 0.678
+  potsdam   faults  linear 42.43  network 42.72 (+0.30)  INT8 42.68  angle 0.938 -> 0.917  error left 0.888
+  potsdam   mixed   linear 37.09  network 38.30 (+1.21)  INT8 38.28  angle 2.952 -> 2.402  error left 0.628
+  botswana  normal  linear 37.28  network 37.87 (+0.58)  INT8 37.85  angle 1.103 -> 1.011  error left 0.712
+  botswana  dark    linear 33.68  network 35.12 (+1.45)  INT8 35.09  angle 1.673 -> 1.365  error left 0.671
+  botswana  faults  linear 36.44  network 37.12 (+0.68)  INT8 37.11  angle 1.111 -> 1.018  error left 0.730
+  botswana  mixed   linear 34.40  network 35.07 (+0.67)  INT8 35.06  angle 1.636 -> 1.454  error left 0.808
+saved results\e4\qmcan_64x6_30000steps_seed2.json
+cnn_64x6_30000steps_seed2: 436k weights, 868k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+  step   2000  loss 0.2510  error left on validation 0.763  19 ms per step, 9 min to go
+  step   4000  loss 0.2239  error left on validation 0.724  19 ms per step, 8 min to go
+  step   6000  loss 0.2173  error left on validation 0.706  19 ms per step, 8 min to go
+  step   8000  loss 0.2126  error left on validation 0.714  19 ms per step, 7 min to go
+  step  10000  loss 0.2079  error left on validation 0.718  19 ms per step, 6 min to go
+  step  12000  loss 0.2065  error left on validation 0.700  19 ms per step, 6 min to go
+  step  14000  loss 0.2048  error left on validation 0.696  19 ms per step, 5 min to go
+  step  16000  loss 0.2012  error left on validation 0.689  19 ms per step, 4 min to go
+  step  18000  loss 0.2010  error left on validation 0.687  19 ms per step, 4 min to go
+  step  20000  loss 0.2001  error left on validation 0.682  19 ms per step, 3 min to go
+  step  22000  loss 0.1985  error left on validation 0.687  19 ms per step, 3 min to go
+  step  24000  loss 0.1975  error left on validation 0.680  19 ms per step, 2 min to go
+  step  26000  loss 0.1971  error left on validation 0.679  19 ms per step, 1 min to go
+  step  28000  loss 0.1957  error left on validation 0.681  19 ms per step, 1 min to go
+  step  30000  loss 0.1968  error left on validation 0.681  19 ms per step, 0 min to go
+  largest memory use 3.4 GB
+  potsdam   normal  linear 44.38  network 44.46 (+0.08)  INT8 44.45  angle 0.929 -> 0.953  error left 0.907
+  potsdam   dark    linear 38.46  network 39.37 (+0.91)  INT8 39.33  angle 1.573 -> 1.507  error left 0.738
+  potsdam   faults  linear 42.43  network 42.49 (+0.07)  INT8 42.49  angle 0.938 -> 0.960  error left 0.952
+  potsdam   mixed   linear 37.09  network 38.23 (+1.13)  INT8 38.21  angle 2.952 -> 2.407  error left 0.649
+  botswana  normal  linear 37.28  network 37.74 (+0.45)  INT8 37.73  angle 1.103 -> 1.034  error left 0.764
+  botswana  dark    linear 33.68  network 34.70 (+1.03)  INT8 34.54  angle 1.673 -> 1.447  error left 0.757
+  botswana  faults  linear 36.44  network 37.03 (+0.59)  INT8 37.02  angle 1.111 -> 1.040  error left 0.758
+  botswana  mixed   linear 34.40  network 34.89 (+0.49)  INT8 34.79  angle 1.636 -> 1.506  error left 0.862
+saved results\e4\cnn_64x6_30000steps_seed2.json
+
+## E4. Is attention worth its cost?
+
+### 32 channels, 3 blocks, 12000 steps of 8 crops. Seeds: QMCAN [0, 1, 2], CNN [0, 1, 2]
+
+| unseen scene    | noisy, dB | linear stage, dB | gain QMCAN   | gain CNN     | QMCAN minus CNN                         | INT8 minus full precision | gain of a perfect network |
+|-----------------|-----------|------------------|--------------|--------------|-----------------------------------------|---------------------------|---------------------------|
+| potsdam normal  | 34.39     | 44.38            | +0.05 ± 0.00 | -0.01 ± 0.02 | +0.06 ± 0.02 (95% range +0.02 to +0.11) | -0.04 ± 0.03              | +2.92                     |
+| potsdam dark    | 24.31     | 38.46            | +1.00 ± 0.01 | +0.81 ± 0.00 | +0.19 ± 0.01 (95% range +0.15 to +0.22) | -0.03 ± 0.01              | +7.26                     |
+| potsdam faults  | 32.00     | 42.43            | +0.10 ± 0.01 | +0.04 ± 0.01 | +0.05 ± 0.02 (95% range +0.01 to +0.09) | -0.03 ± 0.02              | +4.86                     |
+| potsdam mixed   | 26.82     | 37.09            | +0.93 ± 0.05 | +0.86 ± 0.01 | +0.07 ± 0.06 (95% range -0.08 to +0.22) | -0.01 ± 0.01              | +4.37                     |
+| botswana normal | 28.80     | 37.28            | +0.51 ± 0.01 | +0.37 ± 0.00 | +0.14 ± 0.00 (95% range +0.13 to +0.15) | -0.01 ± 0.00              | +2.25                     |
+| botswana dark   | 20.62     | 33.68            | +1.20 ± 0.03 | +0.90 ± 0.02 | +0.30 ± 0.01 (95% range +0.28 to +0.32) | -0.01 ± 0.00              | +4.92                     |
+| botswana faults | 26.25     | 36.44            | +0.51 ± 0.01 | +0.41 ± 0.00 | +0.10 ± 0.01 (95% range +0.08 to +0.13) | -0.01 ± 0.00              | +3.08                     |
+| botswana mixed  | 22.56     | 34.40            | +0.45 ± 0.02 | +0.37 ± 0.03 | +0.08 ± 0.04 (95% range -0.03 to +0.19) | -0.00 ± 0.00              | +3.32                     |
+
+### 64 channels, 6 blocks, 30000 steps of 8 crops. Seeds: QMCAN [0, 1, 2], CNN [0, 1, 2]
+
+| unseen scene    | noisy, dB | linear stage, dB | gain QMCAN   | gain CNN     | QMCAN minus CNN                         | INT8 minus full precision | gain of a perfect network |
+|-----------------|-----------|------------------|--------------|--------------|-----------------------------------------|---------------------------|---------------------------|
+| potsdam normal  | 34.39     | 44.38            | +0.33 ± 0.01 | +0.10 ± 0.02 | +0.23 ± 0.03 (95% range +0.16 to +0.30) | -0.05 ± 0.04              | +2.92                     |
+| potsdam dark    | 24.31     | 38.46            | +1.20 ± 0.03 | +0.91 ± 0.01 | +0.28 ± 0.03 (95% range +0.21 to +0.36) | -0.08 ± 0.04              | +7.26                     |
+| potsdam faults  | 32.00     | 42.43            | +0.27 ± 0.02 | +0.08 ± 0.02 | +0.19 ± 0.03 (95% range +0.10 to +0.28) | -0.02 ± 0.02              | +4.86                     |
+| potsdam mixed   | 26.82     | 37.09            | +1.20 ± 0.03 | +1.11 ± 0.03 | +0.09 ± 0.04 (95% range -0.02 to +0.19) | -0.01 ± 0.00              | +4.37                     |
+| botswana normal | 28.80     | 37.28            | +0.59 ± 0.00 | +0.45 ± 0.01 | +0.14 ± 0.01 (95% range +0.12 to +0.16) | -0.02 ± 0.01              | +2.25                     |
+| botswana dark   | 20.62     | 33.68            | +1.44 ± 0.01 | +1.04 ± 0.05 | +0.40 ± 0.04 (95% range +0.29 to +0.51) | -0.05 ± 0.06              | +4.92                     |
+| botswana faults | 26.25     | 36.44            | +0.69 ± 0.01 | +0.57 ± 0.03 | +0.13 ± 0.04 (95% range +0.02 to +0.23) | -0.02 ± 0.01              | +3.08                     |
+| botswana mixed  | 22.56     | 34.40            | +0.67 ± 0.00 | +0.46 ± 0.03 | +0.21 ± 0.03 (95% range +0.13 to +0.29) | -0.03 ± 0.03              | +3.32                     |
