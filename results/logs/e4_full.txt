@@ -187,3 +187,42 @@ saved results\e4\cnn_64x6_30000steps_seed2.json
 | botswana dark   | 20.62     | 33.68            | +1.44 ± 0.01 | +1.04 ± 0.05 | +0.40 ± 0.04 (95% range +0.29 to +0.51) | -0.05 ± 0.06              | +4.92                     |
 | botswana faults | 26.25     | 36.44            | +0.69 ± 0.01 | +0.57 ± 0.03 | +0.13 ± 0.04 (95% range +0.02 to +0.23) | -0.02 ± 0.01              | +3.08                     |
 | botswana mixed  | 22.56     | 34.40            | +0.67 ± 0.00 | +0.46 ± 0.03 | +0.21 ± 0.03 (95% range +0.13 to +0.29) | -0.03 ± 0.03              | +3.32                     |
+
+===== e4_full   2026-12-30 19:26   code 19df381   --preset full
+training scenes: indian_pines, salinas, pavia_u, pavia_c, ksc, cuprite, dc_mall, dioni, loukia, erato, kirki 
+validation: nefeli 
+test: potsdam, botswana
+qmcan_64x6_30000steps_seed0: result exists
+cnn_64x6_30000steps_seed0: result exists
+qmcan_64x6_30000steps_seed1: result exists
+cnn_64x6_30000steps_seed1: result exists
+qmcan_64x6_30000steps_seed2: result exists
+cnn_64x6_30000steps_seed2: result exists
+
+## E4. Is attention worth its cost?
+
+### 32 channels, 3 blocks, 12000 steps of 8 crops. Seeds: QMCAN [0, 1, 2], CNN [0, 1, 2]
+
+| unseen scene    | noisy, dB | linear stage, dB | gain QMCAN   | gain CNN     | QMCAN minus CNN                         | INT8 minus full precision | gain of a perfect network |
+|-----------------|-----------|------------------|--------------|--------------|-----------------------------------------|---------------------------|---------------------------|
+| potsdam normal  | 34.39     | 44.38            | +0.05 ± 0.00 | -0.01 ± 0.02 | +0.06 ± 0.02 (95% range +0.02 to +0.11) | -0.04 ± 0.03              | +2.92                     |
+| potsdam dark    | 24.31     | 38.46            | +1.00 ± 0.01 | +0.81 ± 0.00 | +0.19 ± 0.01 (95% range +0.15 to +0.22) | -0.03 ± 0.01              | +7.26                     |
+| potsdam faults  | 32.00     | 42.43            | +0.10 ± 0.01 | +0.04 ± 0.01 | +0.05 ± 0.02 (95% range +0.01 to +0.09) | -0.03 ± 0.02              | +4.86                     |
+| potsdam mixed   | 26.82     | 37.09            | +0.93 ± 0.05 | +0.86 ± 0.01 | +0.07 ± 0.06 (95% range -0.08 to +0.22) | -0.01 ± 0.01              | +4.37                     |
+| botswana normal | 28.80     | 37.28            | +0.51 ± 0.01 | +0.37 ± 0.00 | +0.14 ± 0.00 (95% range +0.13 to +0.15) | -0.01 ± 0.00              | +2.25                     |
+| botswana dark   | 20.62     | 33.68            | +1.20 ± 0.03 | +0.90 ± 0.02 | +0.30 ± 0.01 (95% range +0.28 to +0.32) | -0.01 ± 0.00              | +4.92                     |
+| botswana faults | 26.25     | 36.44            | +0.51 ± 0.01 | +0.41 ± 0.00 | +0.10 ± 0.01 (95% range +0.08 to +0.13) | -0.01 ± 0.00              | +3.08                     |
+| botswana mixed  | 22.56     | 34.40            | +0.45 ± 0.02 | +0.37 ± 0.03 | +0.08 ± 0.04 (95% range -0.03 to +0.19) | -0.00 ± 0.00              | +3.32                     |
+
+### 64 channels, 6 blocks, 30000 steps of 8 crops. Seeds: QMCAN [0, 1, 2], CNN [0, 1, 2]
+
+| unseen scene    | noisy, dB | linear stage, dB | gain QMCAN   | gain CNN     | QMCAN minus CNN                         | INT8 minus full precision | gain of a perfect network |
+|-----------------|-----------|------------------|--------------|--------------|-----------------------------------------|---------------------------|---------------------------|
+| potsdam normal  | 34.39     | 44.38            | +0.33 ± 0.01 | +0.10 ± 0.02 | +0.23 ± 0.03 (95% range +0.16 to +0.30) | -0.05 ± 0.04              | +2.92                     |
+| potsdam dark    | 24.31     | 38.46            | +1.20 ± 0.03 | +0.91 ± 0.01 | +0.28 ± 0.03 (95% range +0.21 to +0.36) | -0.08 ± 0.04              | +7.26                     |
+| potsdam faults  | 32.00     | 42.43            | +0.27 ± 0.02 | +0.08 ± 0.02 | +0.19 ± 0.03 (95% range +0.10 to +0.28) | -0.02 ± 0.02              | +4.86                     |
+| potsdam mixed   | 26.82     | 37.09            | +1.20 ± 0.03 | +1.11 ± 0.03 | +0.09 ± 0.04 (95% range -0.02 to +0.19) | -0.01 ± 0.00              | +4.37                     |
+| botswana normal | 28.80     | 37.28            | +0.59 ± 0.00 | +0.45 ± 0.01 | +0.14 ± 0.01 (95% range +0.12 to +0.16) | -0.02 ± 0.01              | +2.25                     |
+| botswana dark   | 20.62     | 33.68            | +1.44 ± 0.01 | +1.04 ± 0.05 | +0.40 ± 0.04 (95% range +0.29 to +0.51) | -0.05 ± 0.06              | +4.92                     |
+| botswana faults | 26.25     | 36.44            | +0.69 ± 0.01 | +0.57 ± 0.03 | +0.13 ± 0.04 (95% range +0.02 to +0.23) | -0.02 ± 0.01              | +3.08                     |
+| botswana mixed  | 22.56     | 34.40            | +0.67 ± 0.00 | +0.46 ± 0.03 | +0.21 ± 0.03 (95% range +0.13 to +0.29) | -0.03 ± 0.03              | +3.32                     |
