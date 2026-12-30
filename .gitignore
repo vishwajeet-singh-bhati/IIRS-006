@@ -8,3 +8,4 @@ __pycache__/
 # networks that are still being trained, and those of the quick test. Finished networks (about 2 MB each) are pushed.
 runs/*/last.pt
 runs/*_16x2_*/
+*.zip

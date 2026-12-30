@@ -1,7 +1,8 @@
 """E6. Which parts of QMCAN are needed? One thing is changed at a time, everything else stays as in E4. Same scenes, same crops, same number of steps.
 
-Run E4 with the same preset first. One variant takes as long as one network of E4, so let this run overnight.
-run   python -m experiments.e6_parts --preset full --seeds 0
+Run E4 with the same preset (and the same --angle) first. One variant takes as long as one network of E4.
+run   python -m experiments.e6_parts --preset small --seeds 0 --angle auto
+      python -m experiments.e6_parts --preset full --seeds 0 --angle auto
       python -m experiments.e6_parts --preset full --seeds 0 --only relu tokens84
 """
 from dataclasses import replace

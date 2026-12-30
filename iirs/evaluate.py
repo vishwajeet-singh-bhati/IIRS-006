@@ -6,6 +6,7 @@ from iirs.layers import STRIP, set_mode
 from iirs.networks import to_strips, cell_strips
 from iirs.prepare import open_bank, test_case
 from iirs.training import Plan, collate, crop, device
+from iirs.trust import trusted
 
 
 @torch.no_grad()
@@ -39,13 +40,13 @@ def calibrate(net, folders, crops=48):
     groups = max(d["wave"].shape[0] for d in data)
     net.eval(); set_mode(net, "watch")
     for i in range(0, crops, 4):
-        inputs, _, _ = collate([crop(data[(i + j) * 7 % len(data)], plan, rng, groups) for j in range(4)], device())
+        inputs, *_ = collate([crop(data[(i + j) * 7 % len(data)], plan, rng, groups) for j in range(4)], device())
         net(*inputs)
     set_mode(net, "off")
 
 
 def score(net, scene, condition, seed=7, int8=True, columns=True, strict=True):
-    """Scores of one scene with one kind of noise: noisy, linear stage, network, network in INT8."""
+    """Scores of one scene with one kind of noise: noisy, linear stage, network, network in INT8, and the last two with the trust factors."""
     d = test_case(scene, condition, seed, columns, strict)
     f, result = d["full"], {}
     result["noisy"], result["linear"] = metrics.scores(f["noisy"], f["clean"]), metrics.scores(bands(d), f["clean"])
@@ -53,9 +54,11 @@ def score(net, scene, condition, seed=7, int8=True, columns=True, strict=True):
     result["perfect"] = metrics.scores(bands(d, wrong), f["clean"])       # what a network without any mistake would reach
     for mode in ("off", "int8") if int8 else ("off",):
         set_mode(net, mode)
-        e = run_scene(net, d)
-        result["network" if mode == "off" else "int8"] = metrics.scores(bands(d, e), f["clean"])
+        e, name = run_scene(net, d), "network" if mode == "off" else "int8"
+        safe, a = trusted(d, lambda x: run_scene(net, x), e)
+        result[name], result[name + "_trusted"] = metrics.scores(bands(d, e), f["clean"]), metrics.scores(bands(d, safe), f["clean"])
         if mode == "off":
             result["error_left"] = round(float(((wrong - e) ** 2).mean() / (wrong ** 2).mean()), 4)
+            result["factors"] = [round(float(v), 3) for v in a[-1]]
     set_mode(net, "off")
     return result

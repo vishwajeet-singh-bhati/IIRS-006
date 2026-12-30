@@ -9,6 +9,7 @@ Shapes
     On board there is one strip at a time, and `memory` is a dictionary that carries what was kept from call to call. Both give the same numbers.
 """
 import math
+import os
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -110,6 +111,8 @@ class Attention(nn.Module):
     """A_ij = softmax_j(q_i k_j / sqrt(d) + b_ij + beta log p_j)      kind = "softmax"
        A_ij = p_j / n * max(q_i k_j / sqrt(d) + b_ij, 0)              kind = "relu", no exponential and no division by a sum
     p_j = number of good pixels behind token j. Tokens with p_j = 0 get no weight. conditioned = False hides p_j from the network."""
+    # True: the fast version for graphics cards, see in_one_go. On a processor it brings nothing. IIRS_FUSED=0 in the environment turns it off
+    fused = torch.cuda.is_available() and os.environ.get("IIRS_FUSED", "1") != "0"
 
     def __init__(self, c, heads, kind="softmax", conditioned=True, largest=1.0):
         super().__init__()
@@ -123,10 +126,35 @@ class Attention(nn.Module):
         return t.reshape(n, m, self.heads, c // self.heads).transpose(1, 2)
 
     def forward(self, ask, tokens, p, bias=0.0):
+        if self.kind == "softmax" and self.rw.mode == "off" and Attention.fused:
+            try:
+                return self.in_one_go(ask, tokens, p, bias)
+            except RuntimeError as e:                                    # a card without it: go on with the plain version instead of stopping
+                if "out of memory" in str(e).lower():
+                    raise
+                print("The fast attention does not run here, the plain one is used:", str(e).splitlines()[0], flush=True)
+                Attention.fused = False
         limit = None if torch.is_grad_enabled() else 512                 # without training: small portions, to save memory
         if limit and len(ask) > limit:
             return torch.cat([self.part(a, t, q, bias) for a, t, q in zip(ask.split(limit), tokens.split(limit), p.split(limit))])
         return self.part(ask, tokens, p, bias)
+
+    def in_one_go(self, ask, tokens, p, bias):
+        """The same numbers as `part`, but PyTorch computes them without ever writing the matrix A to memory. Reading and writing A about ten times
+        takes much time on a graphics card, although it does not count as an operation.
+        The term beta log p_j belongs to token j alone, so it can travel in one more channel:  [q, 1] . [k, x_j sqrt(d)] / sqrt(d) = q . k / sqrt(d) + x_j"""
+        q, k, v = self.split(self.rq(self.q(ask))), self.split(self.rk(self.k(tokens))), self.split(self.rv(self.v(tokens)))
+        n, h, m, d = k.shape
+        x = self.beta * torch.log(p.clamp_min(1e-3)) if self.conditioned else torch.zeros_like(p)
+        x = x - x.detach().amax(-1, keepdim=True)                        # a constant changes nothing in a softmax, and small numbers are more exact in 16 bits
+        x = torch.where(p > 0, x, -50.0) * math.sqrt(d)                  # exp(-50) = 0 for all practical purposes
+        extra = 8 - d % 8                                                # one channel is enough, but the fast programs want a multiple of 8, for v as well
+        q = torch.cat([q, q.new_ones(n, h, q.shape[2], 1), q.new_zeros(n, h, q.shape[2], extra - 1)], -1)
+        k = torch.cat([k, x[:, None, :, None].expand(n, h, m, 1).to(k.dtype), k.new_zeros(n, h, m, extra - 1)], -1)
+        v = F.pad(v, (0, -d % 8))
+        o = F.scaled_dot_product_attention(q, k, v, attn_mask=bias[None].to(q.dtype) if torch.is_tensor(bias) else None, scale=1 / math.sqrt(d))[..., :d]
+        o = o * (p > 0).any(-1)[:, None, None, None]
+        return o.transpose(1, 2).reshape(ask.shape)
 
     def part(self, ask, tokens, p, bias):
         q, k, v = self.split(self.rq(self.q(ask))), self.split(self.rk(self.k(tokens))), self.split(self.rv(self.v(tokens)))

@@ -212,8 +212,12 @@ def cost(net, width=1024):
     """Multiply-adds for each new pixel, counted by PyTorch while the network runs once. Look-ahead lines are included."""
     from torch.utils.flop_counter import FlopCounterMode
     device = next(net.parameters()).device
-    with torch.no_grad(), FlopCounterMode(display=False) as f:
-        net(*example(net.o, width, device=device))
+    usual, Attention.fused = Attention.fused, False                      # count the plain version, without the extra channels of the fast one
+    try:
+        with torch.no_grad(), FlopCounterMode(display=False) as f:
+            net(*example(net.o, width, device=device))
+    finally:
+        Attention.fused = usual
     return f.get_total_flops() / 2 / (STRIP * width)
 
 

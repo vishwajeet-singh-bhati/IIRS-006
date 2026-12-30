@@ -6,6 +6,8 @@ target   the same 12 images of the clean scene (only for training and scoring)
 mask     share of the bands of a pixel that had to be filled in
 tokens   for every band group and every 8 x 8 cell: the part of the 16 noisy bands that the summary images do not explain
 strength how strong each summary image is, in noise units (large in bright scenes, small in the dark)
+shape    27 numbers per pixel and one 12 x 12 table (metric) per scene, from which the spectral angle to the clean scene follows for any correction of
+         the 12 images, without storing 200 bands (only for training; see spectral_shape)
 """
 import hashlib
 import json
@@ -61,7 +63,24 @@ def column_filter(y, sigma, width=5, limit=0.05):
     return y / np.exp(np.median(d, 0))[None, :, None].astype(np.float32)
 
 
-def prepare(clean, wave, noise, seed, copies=False, columns=True, own=None):
+def spectral_shape(x, clean, sigma, basis):
+    """x, clean: linear result and clean scene in their own units. A correction e of the summary images changes the spectrum by D e, D = sigma * basis.
+    With g = x - clean, n = |clean| and u = clean / n the squared angle is   |g - D e|^2 / n^2 - (u.(g - D e))^2 / n^2   for small angles, so it is enough to keep
+    |g|^2, u.g, 1, D'g and D'u, divided by n or n^2. Angles are in units of 0.01 rad (0.57 degrees). Pixels in the dark (below 5% of the mean brightness) get zeros."""
+    light = clean.mean(-1)
+    use = (light > 0.05 * light.mean()).astype(np.float64)[..., None]
+    D = (sigma[:, None] * basis).astype(np.float64)
+    out = np.zeros(x.shape[:2] + (3 + 2 * D.shape[1],), np.float32)
+    for i in range(0, len(x), 64):
+        c = clean[i:i + 64].astype(np.float64)
+        g, n = x[i:i + 64] - c, np.linalg.norm(c, axis=-1, keepdims=True).clip(1e-6)
+        u = c / n
+        parts = [(g ** 2).sum(-1, keepdims=True) / n ** 2 * 1e4, (u * g).sum(-1, keepdims=True) / n * 1e2, 1e4 / n ** 2, g @ D / n ** 2 * 1e4, u @ D / n * 1e2]
+        out[i:i + 64] = np.concatenate(parts, -1) * use[i:i + 64]
+    return out, (D.T @ D).astype(np.float32)
+
+
+def prepare(clean, wave, noise, seed, copies=False, columns=True, own=None, shape=False):
     """copies=True: the target is a second noisy version instead of the clean scene (training without clean images)."""
     rng = np.random.default_rng(seed)
     noisy, lost = add_noise(clean, noise, rng, own)
@@ -84,28 +103,31 @@ def prepare(clean, wave, noise, seed, copies=False, columns=True, own=None):
     starts = group_starts(z.shape[-1])
     take = lambda t: np.stack([t[..., a:a + 16] for a in starts], 2)
     strength = np.sqrt(np.maximum((u ** 2).mean((0, 1), dtype=np.float64) - 1, 0.1))
-    return dict(u=u[:h, :w], lin=(x @ basis)[:h, :w], target=(((aim - mean) / sigma) @ basis)[:h, :w],
+    more = dict(zip(("shape", "metric"), spectral_shape((x * sigma + mean)[:h, :w], clean[:h, :w], sigma, basis))) if shape else {}
+    return dict(**more, u=u[:h, :w], lin=(x @ basis)[:h, :w], target=(((aim - mean) / sigma) @ basis)[:h, :w],
                 mask=bad[:h, :w].mean(-1, keepdims=True).astype(np.float32), tokens=take(missed).astype(np.float32), token_ok=take(good).mean(-1).astype(np.float32),
                 wave=np.array([wave[a:a + 16].mean() for a in starts], np.float32), strength=strength.astype(np.float32),
-                full=dict(noisy=noisy[:h, :w], y=y[:h, :w], x=x[:h, :w], bad=bad[:h, :w], clean=clean[:h, :w], mean=mean, sigma=sigma, basis=basis, cov=cov))
+                full=dict(noisy=noisy[:h, :w], y=y[:h, :w], x=x[:h, :w], bad=bad[:h, :w], clean=clean[:h, :w], mean=mean, sigma=sigma, basis=basis, cov=cov, mats=mats))
 
 
 def test_case(name, condition, seed=7, columns=True, strict=True):
-    """A scene with one of the four fixed test conditions. strict=True: at least three times the noise that the scene already contains."""
+    """A scene with one of the four fixed test conditions, or with a Noise of your own. strict=True: at least three times the noise that the scene already contains."""
     clean, wave = scenes.load(name)
-    return prepare(clean, wave, CONDITIONS[condition], seed, columns=columns, own=scenes.own_noise(clean) if strict else None)
+    return prepare(clean, wave, CONDITIONS[condition] if isinstance(condition, str) else condition, seed, columns=columns, own=scenes.own_noise(clean) if strict else None)
 
 
 ARRAYS = ("u", "lin", "target", "mask", "tokens", "token_ok", "wave", "strength")
+EXTRA = ("shape", "metric")
 
 
-def bank(names, draws, copies=False):
-    """Training scenes, prepared once and kept on disk: each scene with `draws` random noise mixtures. Returns a list of folders."""
+def bank(names, draws, copies=False, shape=False):
+    """Training scenes, prepared once and kept on disk: each scene with `draws` random noise mixtures. Returns a list of folders.
+    shape=True adds what the spectral angle needs. The noise is the same with and without it."""
     folders = []
     for name in names:
         loaded = None
         for s in range(draws):
-            folder = os.path.join(BANK, f"v{VERSION}_{name}_{s}{'_copies' if copies else ''}")
+            folder = os.path.join(BANK, f"v{VERSION}_{name}_{s}{'_copies' if copies else ''}{'_shape' if shape else ''}")
             folders.append(folder)
             if os.path.exists(os.path.join(folder, "done.json")):
                 continue
@@ -114,9 +136,9 @@ def bank(names, draws, copies=False):
                 loaded = clean, wave, scenes.own_noise(clean)
             seed = int(hashlib.md5(f"{name}{s}".encode()).hexdigest()[:8], 16)
             noise = random_noise(np.random.default_rng(seed))
-            d = prepare(loaded[0], loaded[1], noise, seed + 1, copies=copies, own=loaded[2])
+            d = prepare(loaded[0], loaded[1], noise, seed + 1, copies=copies, own=loaded[2], shape=shape)
             os.makedirs(folder, exist_ok=True)
-            for k in ARRAYS:
+            for k in ARRAYS + (EXTRA if shape else ()):
                 np.save(os.path.join(folder, k + ".npy"), d[k])
             with open(os.path.join(folder, "done.json"), "w") as f:
                 json.dump(asdict(noise), f)
@@ -126,4 +148,4 @@ def bank(names, draws, copies=False):
 
 def open_bank(folder):
     """The arrays stay on disk; only the parts that are used are read."""
-    return {k: np.load(os.path.join(folder, k + ".npy"), mmap_mode="r") for k in ARRAYS}
+    return {k: np.load(os.path.join(folder, k + ".npy"), mmap_mode="r") for k in ARRAYS + EXTRA if os.path.exists(os.path.join(folder, k + ".npy"))}

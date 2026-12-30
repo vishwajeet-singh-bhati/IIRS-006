@@ -4,7 +4,7 @@ Part 1  Quality score: the better one of two tiles should get the higher score i
 Part 2  Damage check: tiles are damaged on purpose. At least 95% of them should be noticed, with at most 5% false alarms on healthy tiles.
         A tile counts as damaged if its true error is at least 25% larger than after the linear stage.
         Two ways to set the alarm: fixed (learned on other scenes) and relative (compared with the other tiles of the same scene, with a fixed upper limit).
-Part 2 needs a trained network. Without --net the newest finished one of E4 is used.
+Part 2 needs a trained network. Without --net the newest finished QMCAN of E4 is used.
 """
 import argparse
 import glob
@@ -58,7 +58,8 @@ def damaged(net, d, rng):
 def newest():
     from iirs.training import RUNS
     found = sorted(glob.glob(os.path.join(RUNS, "*", "final.pt")), key=os.path.getmtime)
-    good = [f for f in found if "_16x2_" not in f] or found          # not the ones of the quick test
+    others = ("cnn", "_16x2_", "kind-", "tokens-", "ahead-", "conditioned-", "without-", "copies", "adapted")      # quick test, E6 and E7
+    good = [f for f in found if not any(w in f for w in others)] or found
     return os.path.basename(os.path.dirname(good[-1])) if good else ""
 
 

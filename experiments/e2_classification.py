@@ -2,13 +2,19 @@
 
 Training and test pixels come from different blocks of 16 x 16 pixels. Training pixels closer than 3 pixels to a test block are not used.
 Classifier: support vector machine on the plain spectra. The same pixels are used for all versions of the data, five different splits.
+"mixed" is used without banding here. Banding gives every line its own offset, and training and test pixels lie in the same lines, so the classifier could learn
+the line instead of the material. With banding the noisy Indian Pines scene reached 51.0% instead of 40.5%, more than it should.
 Add --net NAME to include a trained network, in full precision and in INT8. Its result counts only on scenes it was not trained on (Botswana).
 """
 import argparse
+from dataclasses import replace
 import numpy as np
 from iirs import report, scenes
 from iirs.evaluate import bands, run_scene
+from iirs.noise import CONDITIONS
 from iirs.prepare import test_case
+
+CASES = {"normal": CONDITIONS["normal"], "dark": CONDITIONS["dark"], "mixed, no banding": replace(CONDITIONS["mixed"], banding=0.0)}
 
 
 def split(labels, rng, block=16, gap=3, share=0.5):
@@ -50,8 +56,8 @@ if __name__ == "__main__":
             scenes.download(name, labels=True)
         except OSError as e:
             print(f"  {name}: the labels could not be downloaded ({e}), left out"); continue
-        for condition in ("normal", "dark", "mixed"):
-            d = test_case(name, condition)
+        for condition, noise in CASES.items():
+            d = test_case(name, noise)
             f = d["full"]
             labels = scenes.load_labels(name)[:f["clean"].shape[0], :f["clean"].shape[1]]
             versions = {"noisy": f["noisy"], "linear": bands(d), "clean": f["clean"]}
