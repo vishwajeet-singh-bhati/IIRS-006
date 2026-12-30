@@ -3,60 +3,60 @@
  "runs": {
   "qmcan 64 x 6, 32 bit": {
    "ms": [
-    35.95,
-    36.93,
-    37.53,
-    40.33
+    34.59,
+    36.15,
+    36.42,
+    36.75
    ],
    "gop_per_line": 1.7,
    "numbers_kept_millions": 2.94
   },
   "qmcan 64 x 6, 16 bit": {
    "ms": [
-    26.38,
-    27.47,
-    27.94,
-    28.67
+    24.91,
+    27.0,
+    29.46,
+    33.64
    ],
    "gop_per_line": 1.7,
    "numbers_kept_millions": 2.94
   },
   "cnn, same cost, 32 bit": {
    "ms": [
-    3.58,
-    4.86,
-    6.12,
-    6.88
+    3.53,
+    4.04,
+    5.2,
+    5.99
    ],
    "gop_per_line": 1.74,
    "numbers_kept_millions": 2.58
   },
   "cnn, same cost, 16 bit": {
    "ms": [
-    2.66,
-    3.65,
-    5.56,
-    6.15
+    2.59,
+    3.16,
+    6.13,
+    6.21
    ],
    "gop_per_line": 1.74,
    "numbers_kept_millions": 2.58
   },
   "qmcan 32 x 3, 32 bit": {
    "ms": [
-    9.24,
-    10.1,
-    10.5,
-    10.77
+    8.91,
+    9.86,
+    11.0,
+    16.09
    ],
    "gop_per_line": 0.32,
    "numbers_kept_millions": 0.76
   },
   "qmcan 32 x 3, 16 bit": {
    "ms": [
-    9.6,
-    10.73,
-    11.2,
-    12.09
+    8.78,
+    9.84,
+    10.33,
+    14.74
    ],
    "gop_per_line": 0.32,
    "numbers_kept_millions": 0.76

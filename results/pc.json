@@ -2,7 +2,7 @@
  "system": "Windows 11 (10.0.26300), AMD64",
  "python": "3.13.15",
  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, 32 threads",
- "disk_free_gb": 1097,
+ "disk_free_gb": 1093,
  "packages": {
   "torch": "2.16.0+cu132",
   "numpy": "2.5.5",
@@ -22,7 +22,7 @@
   "NVIDIA RTX 2000 Ada Generation",
   "580.97",
   "16380 MiB",
-  "1185 MiB"
+  "1007 MiB"
  ],
  "torch": {
   "version": "2.16.0+cu132",
@@ -33,15 +33,15 @@
  "steps": {
   "small": {
    "batch": 8,
-   "qmcan_ms": 72,
+   "qmcan_ms": 74,
    "cnn_ms": 13,
    "memory_gb": 1.0,
-   "hours_for_three_runs": 0.8
+   "hours_for_three_runs": 0.9
   },
   "full": {
    "batch": 8,
-   "qmcan_ms": 316,
-   "cnn_ms": 20,
+   "qmcan_ms": 318,
+   "cnn_ms": 19,
    "memory_gb": 3.8,
    "hours_for_three_runs": 8.4
   }
