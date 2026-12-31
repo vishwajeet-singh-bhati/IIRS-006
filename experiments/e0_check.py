@@ -54,7 +54,7 @@ def two_ways(o):
         try:
             with precision(), sdpa_kernel(SDPBackend.EFFICIENT_ATTENTION):
                 net(*x)
-            note = ", without storing the weights"
+            note = ", without storing the weights" if Attention.fused else ", but PyTorch stores the weights here, so it will not be faster"
         except RuntimeError as e:
             note = f", but PyTorch stores the weights here ({str(e).splitlines()[0]})"
     Attention.fused = usual
