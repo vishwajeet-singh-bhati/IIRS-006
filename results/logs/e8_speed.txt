@@ -28,3 +28,26 @@ on NVIDIA RTX 2000 Ada Generation
 
 Needed: 230 lines/s for PRISMA-type data, 45.5 lines/s for HySIS with two passes (one per instrument), so 91.
 saved results\e8\speed_cuda.json
+
+===== e8_speed   2027-01-01 23:21   code 981b64b   
+on NVIDIA RTX 2000 Ada Generation
+
+| network                           | numbers | billion operations per line | ms per strip, median | 95%  | 99%  | longest | lines/s (99%) | MB kept between strips in INT8 |
+|-----------------------------------|---------|-----------------------------|----------------------|------|------|---------|---------------|--------------------------------|
+| qmcan 64 x 6                      | 32 bit  | 1.70                        | 18.4                 | 19.7 | 20.8 | 22.1    | 385           | 2.94                           |
+| qmcan 64 x 6, weights written out | 32 bit  | 1.70                        | 34.9                 | 37.3 | 38.2 | 41.3    | 210           | 2.94                           |
+| qmcan 64 x 6                      | 16 bit  | 1.70                        | 29.7                 | 33.4 | 41.3 | 42.2    | 194           | 2.94                           |
+| qmcan 64 x 6, weights written out | 16 bit  | 1.70                        | 27.9                 | 30.5 | 33.4 | 35.1    | 240           | 2.94                           |
+| cnn, same operations              | 32 bit  | 1.74                        | 3.5                  | 3.8  | 4.3  | 4.7     | 1856          | 2.58                           |
+| cnn, same operations              | 16 bit  | 1.74                        | 2.6                  | 4.8  | 5.0  | 5.2     | 1608          | 2.58                           |
+| cnn 128 x 12 layers               | 32 bit  | 7.30                        | 8.9                  | 10.2 | 10.5 | 12.0    | 763           | 6.12                           |
+| cnn 128 x 12 layers               | 16 bit  | 7.30                        | 3.9                  | 5.2  | 5.8  | 8.0     | 1375          | 6.12                           |
+| qmcan 32 x 3                      | 32 bit  | 0.32                        | 8.8                  | 9.9  | 10.5 | 14.8    | 762           | 0.76                           |
+| qmcan 32 x 3, weights written out | 32 bit  | 0.32                        | 11.0                 | 18.7 | 22.7 | 27.1    | 353           | 0.76                           |
+| qmcan 32 x 3                      | 16 bit  | 0.32                        | 11.0                 | 20.9 | 22.8 | 26.2    | 351           | 0.76                           |
+| qmcan 32 x 3, weights written out | 16 bit  | 0.32                        | 11.1                 | 16.7 | 22.0 | 31.6    | 364           | 0.76                           |
+| cnn, same operations as 32 x 3    | 32 bit  | 0.32                        | 2.7                  | 4.9  | 6.0  | 9.7     | 1335          | 0.84                           |
+| cnn, same operations as 32 x 3    | 16 bit  | 0.32                        | 2.6                  | 4.7  | 4.8  | 4.8     | 1672          | 0.84                           |
+
+Needed: 230 lines/s for PRISMA-type data, 45.5 lines/s for HySIS with two passes (one per instrument), so 91.
+saved results\e8\speed_cuda.json

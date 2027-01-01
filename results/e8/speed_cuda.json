@@ -3,63 +3,143 @@
  "runs": {
   "qmcan 64 x 6, 32 bit": {
    "ms": [
-    34.59,
-    36.15,
-    36.42,
-    36.75
+    18.41,
+    19.66,
+    20.78,
+    22.09
+   ],
+   "gop_per_line": 1.7,
+   "numbers_kept_millions": 2.94
+  },
+  "qmcan 64 x 6, weights written out, 32 bit": {
+   "ms": [
+    34.9,
+    37.29,
+    38.15,
+    41.26
    ],
    "gop_per_line": 1.7,
    "numbers_kept_millions": 2.94
   },
   "qmcan 64 x 6, 16 bit": {
    "ms": [
-    24.91,
-    27.0,
-    29.46,
-    33.64
+    29.71,
+    33.41,
+    41.3,
+    42.2
    ],
    "gop_per_line": 1.7,
    "numbers_kept_millions": 2.94
   },
-  "cnn, same cost, 32 bit": {
+  "qmcan 64 x 6, weights written out, 16 bit": {
    "ms": [
-    3.53,
-    4.04,
-    5.2,
-    5.99
+    27.89,
+    30.47,
+    33.37,
+    35.06
+   ],
+   "gop_per_line": 1.7,
+   "numbers_kept_millions": 2.94
+  },
+  "cnn, same operations, 32 bit": {
+   "ms": [
+    3.52,
+    3.83,
+    4.31,
+    4.75
    ],
    "gop_per_line": 1.74,
    "numbers_kept_millions": 2.58
   },
-  "cnn, same cost, 16 bit": {
+  "cnn, same operations, 16 bit": {
    "ms": [
-    2.59,
-    3.16,
-    6.13,
-    6.21
+    2.57,
+    4.83,
+    4.98,
+    5.15
    ],
    "gop_per_line": 1.74,
    "numbers_kept_millions": 2.58
+  },
+  "cnn 128 x 12 layers, 32 bit": {
+   "ms": [
+    8.93,
+    10.23,
+    10.49,
+    11.98
+   ],
+   "gop_per_line": 7.3,
+   "numbers_kept_millions": 6.12
+  },
+  "cnn 128 x 12 layers, 16 bit": {
+   "ms": [
+    3.9,
+    5.15,
+    5.82,
+    7.96
+   ],
+   "gop_per_line": 7.3,
+   "numbers_kept_millions": 6.12
   },
   "qmcan 32 x 3, 32 bit": {
    "ms": [
-    8.91,
-    9.86,
-    11.0,
-    16.09
+    8.75,
+    9.87,
+    10.5,
+    14.77
+   ],
+   "gop_per_line": 0.32,
+   "numbers_kept_millions": 0.76
+  },
+  "qmcan 32 x 3, weights written out, 32 bit": {
+   "ms": [
+    10.99,
+    18.72,
+    22.65,
+    27.06
    ],
    "gop_per_line": 0.32,
    "numbers_kept_millions": 0.76
   },
   "qmcan 32 x 3, 16 bit": {
    "ms": [
-    8.78,
-    9.84,
-    10.33,
-    14.74
+    11.01,
+    20.94,
+    22.82,
+    26.24
    ],
    "gop_per_line": 0.32,
    "numbers_kept_millions": 0.76
+  },
+  "qmcan 32 x 3, weights written out, 16 bit": {
+   "ms": [
+    11.12,
+    16.72,
+    21.99,
+    31.58
+   ],
+   "gop_per_line": 0.32,
+   "numbers_kept_millions": 0.76
+  },
+  "cnn, same operations as 32 x 3, 32 bit": {
+   "ms": [
+    2.71,
+    4.94,
+    5.99,
+    9.65
+   ],
+   "gop_per_line": 0.32,
+   "numbers_kept_millions": 0.84
+  },
+  "cnn, same operations as 32 x 3, 16 bit": {
+   "ms": [
+    2.62,
+    4.67,
+    4.78,
+    4.84
+   ],
+   "gop_per_line": 0.32,
+   "numbers_kept_millions": 0.84
   }
  }
 }
