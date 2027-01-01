@@ -12,7 +12,7 @@ import numpy as np
 from experiments.e4_attention import arguments, run, setup
 from iirs import report
 from iirs.networks import Options, build, cost
-from iirs.speed import strip_times
+from iirs.speed import best_time
 from iirs.training import device
 
 SIZES = {"qmcan 32 x 3": Options(channels=32, blocks=3, heads=2), "qmcan 48 x 4": Options(channels=48, blocks=4, heads=4), "qmcan 64 x 6": Options(),
@@ -38,8 +38,9 @@ if __name__ == "__main__":
     speed = {}
     for label, o in sizes.items():
         net = build(o).to(device())
-        speed[label] = cost(net) / 1e3, float(np.median(strip_times(net, half=device() == "cuda", strips=200 if device() == "cuda" else 5)[0]))
-        print(f"  {label:20s}{speed[label][0]:6.0f}k multiply-adds per pixel, {speed[label][1]:6.2f} ms per strip", flush=True)
+        work = cost(net) / 1e3
+        speed[label] = (work, *best_time(net))
+        print(f"  {label:20s}{work:6.0f}k multiply-adds per pixel, {speed[label][1]:6.2f} ms per strip ({speed[label][2]})", flush=True)
     slowest, larger = max([v[1] for k, v in speed.items() if k.startswith("qmcan")], default=np.inf), []
     for k in sorted([k for k in sizes if k.startswith("cnn")], key=lambda k: speed[k][1]):
         if larger:                                                       # one CNN that is slower than every QMCAN is enough to read off the value between

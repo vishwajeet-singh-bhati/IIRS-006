@@ -11,7 +11,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from iirs.linear import K
-from iirs.layers import (STRIP, ROWS, PAST, AREA, WINDOW, Linear, Conv, Round, Attention, previous, history, conv_rows)
+from iirs.layers import (STRIP, ROWS, PAST, AREA, WINDOW, Linear, Conv, Round, Good, Attention, previous, history, conv_rows)
 
 
 @dataclass
@@ -48,13 +48,14 @@ class Base(nn.Module):
         self.film = nn.Linear(K, 2 * c)                                  # the noise level sets gain and offset of the first layer
         self.skip = nn.Parameter(torch.zeros(2 * K, K))
         self.r_in, self.r_out = Round(16), Round()
+        self.register_buffer("seen", (torch.arange(ROWS) < STRIP + o.ahead).float()[:, None, None], persistent=False)          # which lines of a strip have arrived
         nn.init.normal_(self.film.weight, std=0.01); nn.init.zeros_(self.film.bias)
         nn.init.normal_(self.head.weight, std=0.003); nn.init.zeros_(self.head.bias)
 
     def start(self, raw, strength, memory):
         """raw: (B, S, 16, W, 25) = 12 noisy images, 12 images of the linear result, share of filled values."""
         both, mask = raw[..., :2 * K], raw[..., 2 * K:]
-        seen = (torch.arange(ROWS, device=raw.device) < STRIP + self.o.ahead).to(raw.dtype)[:, None, None].expand_as(mask)
+        seen = self.seen.expand_as(mask)
         good = seen * (1 - (mask * 4).clamp(0, 0.95))                    # how far a pixel can be trusted; 0 = not received yet
         both = both * seen
         x = torch.cat([both * good, good], -1)
@@ -99,6 +100,40 @@ class CNN(Base):
         return h
 
 
+def pooled(t):
+    """Sums over 4 x 4 pixels."""
+    b, s, r, w, c = t.shape
+    return t.reshape(b, s, r // 4, 4, w // 4, 4, c).sum((3, 5))
+
+
+def windows(t):
+    """(B, S, R, W, C) -> (number of 8 x 8 windows, 64, C)"""
+    b, s, r, w, c = t.shape
+    return t.reshape(b * s, r // WINDOW, WINDOW, w // WINDOW, WINDOW, c).transpose(2, 3).reshape(-1, WINDOW ** 2, c)
+
+
+def sides(w, moved):
+    """Pixels to add on the left and on the right, so that the width can be cut into areas of 64 pixels, and the number of areas."""
+    left = AREA // 2 if moved else 0
+    right = -(w + left) % AREA
+    return left, right, (w + left + right) // AREA
+
+
+def wide_tokens(t, moved, pools):
+    """Sums over 4 pixels of 64 lines (B, S, 16, W/4, C) -> sums over larger squares for each 64 x 64 area (B S areas, tokens, C)"""
+    b, s, _, w, c = t.shape
+    left, right, areas = sides(4 * w, moved)
+    t = F.pad(t, (0, 0, left // 4, right // 4)) if left + right else t
+    f = lambda r, k: t.reshape(b * s, 16 // r, r, areas, 16 // k, k, c).sum((2, 5)).transpose(1, 2).reshape(b * s * areas, -1, c)
+    return torch.cat([f(r, k) for r, k in pools], 1)
+
+
+def twice(t):
+    """Every value for 2 x 2 pixels."""
+    b, s, r, w, c = t.shape
+    return t[:, :, :, None, :, None].expand(b, s, r, 2, w, 2, c).reshape(b, s, 2 * r, 2 * w, c)
+
+
 class Block(nn.Module):
     def __init__(self, o, index):
         super().__init__()
@@ -128,58 +163,50 @@ class Block(nn.Module):
         """8 x 8 windows. In every second block they are moved by 4 pixels and 4 lines, so no border stays in the same place."""
         b, s, r, w, c = x.shape
         if self.shifted:
-            x = torch.cat([previous(x[:, :, :STRIP], 4, memory, f"w{self.i}"), x], 2)
-            good = torch.cat([previous(good[:, :, :STRIP], 4, memory, f"g{self.i}"), good], 2)
-            x, good = F.pad(x, (0, 0, 4, 4, 0, 4)), F.pad(good, (0, 0, 4, 4, 0, 4))
-        m, n = x.shape[2] // WINDOW, x.shape[3] // WINDOW
-        cut = lambda t: t.reshape(b * s, m, WINDOW, n, WINDOW, -1).transpose(2, 3).reshape(b * s * m * n, WINDOW ** 2, -1)
-        t = cut(x)
-        o = self.window(t, t, cut(good)[..., 0], self.place[:, self.pair[..., 0], self.pair[..., 1]])
+            x = F.pad(torch.cat([previous(x[:, :, :STRIP], 4, memory, f"w{self.i}"), x], 2), (0, 0, 4, 4, 0, 4))
+        t, m, n = windows(x), x.shape[2] // WINDOW, x.shape[3] // WINDOW
+        o = self.window(t, t, good, self.place[:, self.pair[..., 0], self.pair[..., 1]])
         o = o.reshape(b * s, m, n, WINDOW, WINDOW, c).transpose(2, 3).reshape(b, s, m * WINDOW, n * WINDOW, c)
         return o[:, :, 4:4 + r, 4:4 + w] if self.shifted else o
 
-    def look_wide(self, x, ask, good, memory):
+    def look_wide(self, x, ask, pixels, good, memory):
         """Averages over 4, 8 and 16 pixels from an area of 64 x 64 pixels: 48 earlier lines and the 16 lines of the strip."""
         b, s, r, w, c = x.shape
-        pool = lambda t: t.reshape(b, s, r // 4, 4, w // 4, 4, -1).sum((3, 5))
-        total, count = pool(x * good), pool(good)
+        total = pooled(x * pixels)
         total = torch.cat([history(total[:, :, :2], memory, f"t{self.i}"), total], 2)
-        count = torch.cat([history(count[:, :, :2], memory, f"n{self.i}"), count], 2)
-        left = AREA // 2 if self.shifted else 0
-        right = -(w + left) % AREA
-        areas = (w + left + right) // AREA
-        total, count = F.pad(total, (0, 0, left // 4, right // 4)), F.pad(count, (0, 0, left // 4, right // 4))
-        ask = F.pad(ask, (0, 0, left // 2, right // 2))
-        tokens, p = [], []
-        for pr, pc in POOLS[self.o.tokens]:
-            f = lambda t: (t.reshape(b * s, 16 // pr, pr, areas, 16 // pc, pc, -1).sum((2, 5))                                  # (bs, rows, areas, columns, c)
-                           .transpose(1, 2).reshape(b * s * areas, (16 // pr) * (16 // pc), -1))
-            n = f(count)
-            tokens.append(f(total) / n.clamp_min(1e-3)); p.append(n[..., 0])
+        tokens = wide_tokens(total, self.shifted, POOLS[self.o.tokens]) / good.p[..., None].clamp_min(1e-3)
+        left, right, areas = sides(w, self.shifted)
+        ask = F.pad(ask, (0, 0, left // 2, right // 2)) if left + right else ask
         q = ask.reshape(b * s, r // 2, areas, AREA // 2, c).transpose(1, 2).reshape(b * s * areas, -1, c)
         bias = -F.softplus(self.reach)[:, self.of][:, None] * self.far + self.level[:, self.of][:, None]
-        o = self.coarse(q, torch.cat(tokens, 1), torch.cat(p, 1), bias)
+        o = self.coarse(q, tokens, good, bias)
         o = o.reshape(b * s, areas, r // 2, AREA // 2, c).transpose(1, 2).reshape(b, s, r // 2, -1, c)
         return o[:, :, :, left // 2:left // 2 + w // 2]
 
-    def look_across_bands(self, ask, tokens, p):
+    def look_across_bands(self, ask, tokens, good):
         """Each 2 x 2 pixels ask the band groups of their 8 x 8 cell."""
         b, s, r, w, c = ask.shape
         q = ask.reshape(b, s, r // 4, 4, w // 4, 4, c).transpose(3, 4).reshape(-1, 16, c)
-        o = self.spectral(q, tokens.flatten(0, 3), p.flatten(0, 3))
+        o = self.spectral(q, tokens, good)
         return o.reshape(b, s, r // 4, w // 4, 4, 4, c).transpose(3, 4).reshape(b, s, r, w, c)
 
-    def forward(self, h, good, level, tokens, token_ok, memory):
+    def forward(self, h, level, tokens, good, memory):
+        """good: the reliability of pixels, windows, wide tokens and band groups, the same for all blocks (see QMCAN.reliability)."""
         x = self.r[0](h)
         b, s, r, w, c = x.shape
         ask = x.reshape(b, s, r // 2, 2, w // 2, 2, c).mean((3, 5))
-        twice = lambda t: t.repeat_interleave(2, 2).repeat_interleave(2, 3)
-        parts = {"window": lambda: self.look_near(x, good, memory), "coarse": lambda: twice(self.look_wide(x, ask, good, memory)),
-                 "spectral": lambda: twice(self.look_across_bands(ask, tokens, token_ok))}
-        use = [n for n in parts if n != self.o.without]
+        use = [n for n in ("window", "coarse", "spectral") if n != self.o.without]
         weights = self.mix + (level @ self.mix_level if self.o.conditioned else 0 * level @ self.mix_level)
-        weights = torch.softmax(weights[:, [list(parts).index(n) for n in use]], -1)
-        f = sum(weights[:, i, None, None, None, None] * parts[n]() for i, n in enumerate(use))
+        weights = torch.softmax(torch.stack([weights[:, ("window", "coarse", "spectral").index(n)] for n in use], -1), -1)
+        share = {n: weights[:, i, None, None, None, None] for i, n in enumerate(use)}
+        small = []                                                       # two of the three work on 2 x 2 pixels
+        if "coarse" in use:
+            small.append(share["coarse"] * self.look_wide(x, ask, good["pixels"], good["wide", self.shifted], memory))
+        if "spectral" in use:
+            small.append(share["spectral"] * self.look_across_bands(ask, tokens, good["bands"]))
+        f = twice(sum(small[1:], small[0]))
+        if "window" in use:
+            f = share["window"] * self.look_near(x, good["windows", self.shifted], memory) + f
         h = h + self.out(self.r[1](f))
         f = self.up(self.r[2](h))
         return h + self.down(self.r[4](torch.relu(conv_rows(self.deep, self.r[3](f), memory, f"d{self.i}"))))
@@ -190,14 +217,27 @@ class QMCAN(Base):
         super().__init__(o)
         self.token, self.wave = Linear(16, o.channels), nn.Linear(8, o.channels)
         self.blocks = nn.ModuleList(Block(o, i) for i in range(o.blocks))
+        self.register_buffer("turns", torch.tensor([1.0, 2.0, 4.0, 8.0]), persistent=False)
+        self.register_buffer("cells", torch.tensor([1.0, float(o.ahead == STRIP)])[:, None, None], persistent=False)          # cells of lines that have not come yet do not count
+
+    def reliability(self, good, token_ok, memory):
+        """How many good pixels are behind each pixel, window, wide token and band group. This does not depend on the features, so all blocks share it."""
+        count = pooled(good)
+        count = torch.cat([history(count[:, :, :2], memory, "count"), count], 2)
+        result = {"pixels": good, "bands": Good((token_ok * self.cells if self.o.conditioned else (token_ok > 0) * self.cells).flatten(0, 3))}
+        for moved in sorted({block.shifted for block in self.blocks}):
+            lines = F.pad(torch.cat([previous(good[:, :, :STRIP], 4, memory, "good"), good], 2), (0, 0, 4, 4, 0, 4)) if moved else good
+            result["windows", moved] = Good(windows(lines)[..., 0])
+            result["wide", moved] = Good(wide_tokens(count, moved, POOLS[self.o.tokens])[..., 0])
+        return result
 
     def body(self, h, good, level, tokens, token_ok, wave, memory):
         """tokens (B, S, 2, W/8, G, 16), token_ok (B, S, 2, W/8, G), wave (B, G) in nm"""
-        x = (wave[..., None] - 400) / 2100 * torch.pi * torch.tensor([1.0, 2.0, 4.0, 8.0], device=h.device)
+        x = (wave[..., None] - 400) / 2100 * torch.pi * self.turns
         t = self.token(tokens.clamp(-6, 6) / 2) + self.wave(torch.cat([x.sin(), x.cos()], -1).to(h.dtype))[:, None, None, None]
-        ahead = torch.tensor([1.0, float(self.o.ahead == STRIP)], device=h.device)[:, None, None]                     # cells of lines that have not come yet
+        t, good = t.flatten(0, 3), self.reliability(good, token_ok, memory)
         for block in self.blocks:
-            h = block(h, good, level, t, token_ok * ahead if self.o.conditioned else (token_ok > 0) * ahead, memory)
+            h = block(h, level, t, good, memory)
         return h
 
 

@@ -36,7 +36,7 @@ In every new PowerShell window go to this folder and run the two lines with `Set
 | `python -m experiments.e3_tiles` | quality score and damage check, uses a network of E4 | 10 min |
 | `python -m experiments.e6_parts --preset small --seeds 0` | leaves out one part at a time | 11 networks |
 | `python -m experiments.e7_no_clean --preset full --seeds 0` | training without clean images | 4 networks |
-| `python -m experiments.e8_speed` | time per strip on this computer | 2 min |
+| `python -m experiments.e8_speed` | time per strip on this computer, with single starts and as a recording | 3 min |
 | `python -m experiments.summary` | all tables so far, in `results/SUMMARY.md` | seconds |
 
 Training can be stopped with Ctrl+C. The same command continues at the last saved step. Finished networks and results are never computed twice; to repeat one, delete its folder in `runs` and its file in `results`. While a program runs, Windows does not go to sleep, but closing the lid still stops it.
@@ -63,7 +63,7 @@ Everything that is printed is also written to `results/logs`, so nothing has to 
 | `iirs/networks.py` | QMCAN and CNN |
 | `iirs/training.py` | training loop |
 | `iirs/trust.py` | how far each correction of the network can be trusted, decided on board |
-| `iirs/speed.py` | time per strip |
+| `iirs/speed.py` | time per strip, and the recording of all jobs of a strip |
 | `iirs/evaluate.py` | runs a network over a whole scene, in full precision and in INT8 |
 | `iirs/tiles.py` | damage check and quality score of single tiles |
 | `iirs/ccsds.py` | size after compression with CCSDS 123 |
@@ -80,7 +80,7 @@ Everything that is printed is also written to `results/logs`, so nothing has to 
 
 * **Two parts of the loss.** The error in noise units treats all bands alike. The spectral angle is computed in the units of the scene, where the bright bands decide the shape of a spectrum. The first runs used the first part only (`--angle` left out). `e4_tune` chooses the weight of the second part on Nefeli.
 * **Trust factors.** A network that has never seen a sensor may correct things that were right. Each of the 12 corrected images is therefore multiplied by a factor between 0 and 1, which is estimated from the noisy data of the lines before (`iirs/trust.py`). This costs one more run of the network on part of the data.
-* **Attention without writing its weights to memory.** One training step of QMCAN has about 80 million (small) or 340 million (full) attention weights. Writing them out and reading them back about ten times probably takes most of the time on a graphics card; `e8_speed` measures both ways. `Attention.in_one_go` gives the same result through PyTorch's built-in function, which never stores them. `e0_check` compares both ways.
+* **Attention without writing its weights to memory.** One training step of QMCAN has about 80 million (small) or 340 million (full) attention weights. Writing them out and reading them back about ten times took most of the time of a training step (318 ms, without it 116 ms). `Attention.in_one_go` gives the same result through PyTorch's built-in function, which never stores them. `e0_check` compares both ways.
 
 ## If something goes wrong
 

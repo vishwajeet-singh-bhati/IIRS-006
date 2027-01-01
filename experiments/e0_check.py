@@ -10,7 +10,7 @@ import torch
 from iirs import metrics, report
 from iirs.ccsds import encode, decode
 from iirs.evaluate import bands
-from iirs.layers import Attention
+from iirs.layers import Attention, Good
 from iirs.networks import Options, build, example, to_strips, cell_strips
 from iirs.prepare import test_case
 from iirs.training import device, precision
@@ -38,27 +38,47 @@ def streaming(o):
     return float((whole - steps).abs().max()), float((whole - other)[:, :8 * k + 8].abs().max())
 
 
-@torch.no_grad()
 def two_ways(o):
+    """The same input through the plain and the fast attention: difference of the results and of the gradients."""
     torch.manual_seed(0)
-    net, results, usual = build(o).to(device()).eval(), [], Attention.fused
-    for p in net.parameters():
-        p.add_(torch.randn_like(p) * 0.05)
+    net, results, slopes, usual = build(o).to(device()).eval(), [], [], Attention.fused
+    with torch.no_grad():
+        for p in net.parameters():
+            p.add_(torch.randn_like(p) * 0.05)
     x = list(example(o, width=128, strips=4, device=device()))
     x[3] = x[3] * (torch.rand_like(x[3]) > 0.2)                          # some band groups without good pixels
     for Attention.fused in (False, True):
-        results.append(net(*x))
+        net.zero_grad()
+        y = net(*x)
+        y.square().mean().backward()
+        results.append(y.detach()); slopes.append(torch.cat([p.grad.flatten() for p in net.parameters() if p.grad is not None]))
     note = "" if Attention.fused else ", but only because the plain version had to be used"
-    if device() == "cuda" and Attention.fused:                                               # is the program that does not store the weights really used?
+    if device() == "cuda" and Attention.fused:                           # is the program that does not store the weights really used?
         from torch.nn.attention import SDPBackend, sdpa_kernel
         try:
-            with precision(), sdpa_kernel(SDPBackend.EFFICIENT_ATTENTION):
+            with torch.no_grad(), precision(), sdpa_kernel(SDPBackend.EFFICIENT_ATTENTION):
                 net(*x)
             note = ", without storing the weights" if Attention.fused else ", but PyTorch stores the weights here, so it will not be faster"
         except RuntimeError as e:
             note = f", but PyTorch stores the weights here ({str(e).splitlines()[0]})"
     Attention.fused = usual
-    return float((results[0] - results[1]).abs().max()), note
+    return float((results[0] - results[1]).abs().max()), float((slopes[0] - slopes[1]).abs().max() / slopes[0].abs().max()), note
+
+
+def clear_preferences(channels=32, heads=2):
+    """Trained networks can have very clear preferences. Here the agreement of a query with a token is made so strong (about +-60) that tokens without
+    any good pixel would often be chosen, if they were not fully excluded."""
+    torch.manual_seed(0)
+    a, usual, results = Attention(channels, heads).to(device()), Attention.fused, []
+    ask, tokens = torch.randn(200, 16, channels, device=device()), torch.randn(200, 20, channels, device=device())
+    good = Good((torch.rand(200, 20, device=device()) > 0.5) * torch.randint(1, 257, (200, 20), device=device()).float())
+    with torch.no_grad():
+        q, k = a.split(a.q(ask)), a.split(a.k(tokens))
+        ask *= 60 / (q @ k.transpose(-1, -2) / q.shape[-1] ** 0.5).std()
+    for Attention.fused in (False, True):
+        results.append(a(ask, tokens, good).detach())
+    Attention.fused = usual
+    return float((results[0] - results[1]).abs().max())
 
 
 if __name__ == "__main__":
@@ -83,9 +103,13 @@ if __name__ == "__main__":
         out[f"{name}_{condition}"] = [round(p, 3), round(s, 4)]
         print(f"3  linear stage, {name}, {condition}: {p:.2f} dB (expected {aim:.2f}), {s:.2f} degrees   {'ok' if fine else 'PROBLEM'}", flush=True)
     for o in (Options(channels=32, blocks=2, heads=2), Options(channels=48, blocks=2, heads=4)):
-        d, note = two_ways(o)
-        good &= d < 1e-3
-        print(f"4  fast attention on {device()}, {o.channels} channels: differs by {d:.1e}{note}   {'ok' if d < 1e-3 else 'PROBLEM'}")
+        d, g, note = two_ways(o)
+        fine = d < 1e-3 and g < 1e-3
+        good &= fine
+        print(f"4  fast attention on {device()}, {o.channels} channels: result differs by {d:.1e}, gradients by {g:.1e}{note}   {'ok' if fine else 'PROBLEM'}")
+    d = clear_preferences()
+    good &= d < 1e-3
+    print(f"4  fast attention with very clear preferences: result differs by {d:.1e}   {'ok' if d < 1e-3 else 'PROBLEM'}")
     print("\nEverything works on this computer." if good else "\nSomething is different here. Please push the log.")
     failed = not good
     report.save("e0/check.json", dict(good=bool(good), linear=out))

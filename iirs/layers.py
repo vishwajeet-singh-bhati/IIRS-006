@@ -84,15 +84,21 @@ def previous(new, n, memory, key):
     kept = None if memory is None else memory.get(key)
     if memory is not None:
         memory[key] = last[:, -1:]
+    if kept is not None and new.shape[1] == 1:                           # one strip at a time, as on a satellite: nothing to put together
+        return kept
     return torch.cat([torch.zeros_like(last[:, :1]) if kept is None else kept, last[:, :-1]], 1)
 
 
 def history(new, memory, key):
     """The averaged rows of the six strips before. new = averaged rows of this strip's new lines (B, S, 2, W/4, C) -> (B, S, 12, W/4, C)."""
     kept = None if memory is None else memory.get(key)
-    t = torch.cat([new[:, :1].new_zeros(new.shape[0], PAST, *new.shape[2:]) if kept is None else kept, new], 1)
+    if kept is None:
+        kept = new.new_zeros(new.shape[0], PAST, *new.shape[2:])
+    t = torch.cat([kept, new], 1)
     if memory is not None:
         memory[key] = t[:, -PAST:]
+    if new.shape[1] == 1:
+        return kept.flatten(1, 2)[:, None]
     return torch.cat([t[:, i:i + new.shape[1]] for i in range(PAST)], 2)
 
 
@@ -106,6 +112,17 @@ def conv_rows(conv, x, memory, key):
 
 
 # ------------------------------------------------------------------ attention
+
+class Good:
+    """p_j, the number of good pixels behind each token, and what every attention needs from it. All blocks ask for the same, so it is computed once per strip."""
+
+    def __init__(self, p):
+        alive, log = (p > 0).to(p.dtype), torch.log(p.clamp_min(1e-3))
+        self.p = p                                                       # (windows, tokens)
+        self.log = (log - log.amax(-1, keepdim=True)) * alive            # a constant changes nothing in a softmax, and small numbers are more exact in 16 bits
+        self.off = (alive - 1) * 1e4                                     # no good pixel: far below everything else. -50 was not enough, in a trained network living tokens can be at -80
+        self.any = alive.amax(-1)[:, None, None, None]
+
 
 class Attention(nn.Module):
     """A_ij = softmax_j(q_i k_j / sqrt(d) + b_ij + beta log p_j)      kind = "softmax"
@@ -125,10 +142,10 @@ class Attention(nn.Module):
         n, m, c = t.shape
         return t.reshape(n, m, self.heads, c // self.heads).transpose(1, 2)
 
-    def forward(self, ask, tokens, p, bias=0.0):
+    def forward(self, ask, tokens, good, bias=0.0):
         if self.kind == "softmax" and self.rw.mode == "off" and Attention.fused:
             try:
-                return self.in_one_go(ask, tokens, p, bias)
+                return self.in_one_go(ask, tokens, good, bias)
             except RuntimeError as e:                                    # a card without it: go on with the plain version instead of stopping
                 if "out of memory" in str(e).lower():
                     raise
@@ -136,25 +153,22 @@ class Attention(nn.Module):
                 Attention.fused = False
         limit = None if torch.is_grad_enabled() else 512                 # without training: small portions, to save memory
         if limit and len(ask) > limit:
-            return torch.cat([self.part(a, t, q, bias) for a, t, q in zip(ask.split(limit), tokens.split(limit), p.split(limit))])
-        return self.part(ask, tokens, p, bias)
+            return torch.cat([self.part(a, t, p, bias) for a, t, p in zip(ask.split(limit), tokens.split(limit), good.p.split(limit))])
+        return self.part(ask, tokens, good.p, bias)
 
-    def in_one_go(self, ask, tokens, p, bias):
+    def in_one_go(self, ask, tokens, good, bias):
         """The same numbers as `part`, but PyTorch computes them without ever writing the matrix A to memory. Reading and writing A about ten times
         takes much time on a graphics card, although it does not count as an operation.
         The term beta log p_j belongs to token j alone, so it can travel in one more channel:  [q, 1] . [k, x_j sqrt(d)] / sqrt(d) = q . k / sqrt(d) + x_j"""
         q, k, v = self.split(self.rq(self.q(ask))), self.split(self.rk(self.k(tokens))), self.split(self.rv(self.v(tokens)))
         n, h, m, d = k.shape
-        x = self.beta * torch.log(p.clamp_min(1e-3)) if self.conditioned else torch.zeros_like(p)
-        x = x - x.detach().amax(-1, keepdim=True)                        # a constant changes nothing in a softmax, and small numbers are more exact in 16 bits
-        x = torch.where(p > 0, x, -50.0) * math.sqrt(d)                  # exp(-50) = 0 for all practical purposes
+        x = (good.off + self.beta * good.log if self.conditioned else good.off) * math.sqrt(d)
         extra = 8 - d % 8                                                # one channel is enough, but the fast programs want a multiple of 8, for v as well
-        q = torch.cat([q, q.new_ones(n, h, q.shape[2], 1), q.new_zeros(n, h, q.shape[2], extra - 1)], -1)
-        k = torch.cat([k, x[:, None, :, None].expand(n, h, m, 1).to(k.dtype), k.new_zeros(n, h, m, extra - 1)], -1)
-        v = F.pad(v, (0, -d % 8))
+        q = F.pad(q, (0, extra), value=1.0)
+        k = torch.cat([k, F.pad(x[:, None, :, None], (0, extra - 1)).expand(n, h, m, extra).to(k.dtype)], -1)
+        v = F.pad(v, (0, -d % 8)) if d % 8 else v
         o = F.scaled_dot_product_attention(q, k, v, attn_mask=bias[None].to(q.dtype) if torch.is_tensor(bias) else None, scale=1 / math.sqrt(d))[..., :d]
-        o = o * (p > 0).any(-1)[:, None, None, None]
-        return o.transpose(1, 2).reshape(ask.shape)
+        return (o * good.any).transpose(1, 2).reshape(ask.shape)
 
     def part(self, ask, tokens, p, bias):
         q, k, v = self.split(self.rq(self.q(ask))), self.split(self.rk(self.k(tokens))), self.split(self.rv(self.v(tokens)))
