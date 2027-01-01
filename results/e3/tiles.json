@@ -51,14 +51,14 @@
   "mean": 0.9345,
   "all": 0.8954
  },
- "network": "qmcan_32x3_12000steps_seed0",
+ "network": "qmcan_64x6_30000steps_seed0",
  "check": [
   {
    "way": "fixed",
    "share": 0.9,
-   "noticed": 0.9986172067576504,
-   "false_alarms": 0.1147172236503856,
-   "damaged": 16633,
+   "noticed": 0.997982391782832,
+   "false_alarms": 0.11503856041131105,
+   "damaged": 16356,
    "healthy": 3112,
    "kinds": {
     "healthy": [
@@ -66,32 +66,32 @@
      0.0
     ],
     "blur, 0.5 pixel": [
-     2518.0,
-     2495.0
+     2488.0,
+     2455.0
     ],
     "blur, 0.7 pixel": [
-     2840.0,
-     2840.0
+     2835.0,
+     2835.0
     ],
     "blur, 1.0 pixel": [
      2904.0,
      2904.0
     ],
     "smoothing over 3 bands": [
-     1511.0,
-     1511.0
+     1475.0,
+     1475.0
     ],
     "smoothing over 5 bands": [
-     2281.0,
-     2281.0
+     2194.0,
+     2194.0
     ],
     "spectrum moved by half a band": [
-     1937.0,
-     1937.0
+     1853.0,
+     1853.0
     ],
     "one band group 20% too bright": [
-     2642.0,
-     2642.0
+     2607.0,
+     2607.0
     ],
     "3 flipped bits": [
      0.0,
@@ -109,44 +109,44 @@
    "scenes": {
     "indian_pines": [
      32.0,
-     0.0
+     1.0
     ],
     "salinas": [
      192.0,
-     27.0
+     24.0
     ],
     "pavia_u": [
      380.0,
-     14.0
+     17.0
     ],
     "potsdam": [
      108.0,
-     8.0
+     3.0
     ],
     "botswana": [
      736.0,
-     36.0
+     57.0
     ],
     "nefeli": [
      336.0,
-     99.0
+     69.0
     ],
     "ksc": [
      608.0,
-     111.0
+     132.0
     ],
     "dc_mall": [
      720.0,
-     62.0
+     55.0
     ]
    }
   },
   {
    "way": "relative",
    "share": 0.9,
-   "noticed": 0.99867732820297,
-   "false_alarms": 0.1166452442159383,
-   "damaged": 16633,
+   "noticed": 0.9978601124969431,
+   "false_alarms": 0.09093830334190231,
+   "damaged": 16356,
    "healthy": 3112,
    "kinds": {
     "healthy": [
@@ -154,32 +154,32 @@
      0.0
     ],
     "blur, 0.5 pixel": [
-     2518.0,
-     2499.0
+     2488.0,
+     2461.0
     ],
     "blur, 0.7 pixel": [
-     2840.0,
-     2837.0
+     2835.0,
+     2828.0
     ],
     "blur, 1.0 pixel": [
      2904.0,
-     2904.0
+     2903.0
     ],
     "smoothing over 3 bands": [
-     1511.0,
-     1511.0
+     1475.0,
+     1475.0
     ],
     "smoothing over 5 bands": [
-     2281.0,
-     2281.0
+     2194.0,
+     2194.0
     ],
     "spectrum moved by half a band": [
-     1937.0,
-     1937.0
+     1853.0,
+     1853.0
     ],
     "one band group 20% too bright": [
-     2642.0,
-     2642.0
+     2607.0,
+     2607.0
     ],
     "3 flipped bits": [
      0.0,
@@ -201,187 +201,11 @@
     ],
     "salinas": [
      192.0,
-     44.0
+     42.0
     ],
     "pavia_u": [
      380.0,
-     51.0
-    ],
-    "potsdam": [
-     108.0,
-     12.0
-    ],
-    "botswana": [
-     736.0,
-     15.0
-    ],
-    "nefeli": [
-     336.0,
-     60.0
-    ],
-    "ksc": [
-     608.0,
-     54.0
-    ],
-    "dc_mall": [
-     720.0,
-     127.0
-    ]
-   }
-  },
-  {
-   "way": "fixed",
-   "share": 0.95,
-   "noticed": 0.9935670053508087,
-   "false_alarms": 0.056555269922879174,
-   "damaged": 16633,
-   "healthy": 3112,
-   "kinds": {
-    "healthy": [
-     0.0,
-     0.0
-    ],
-    "blur, 0.5 pixel": [
-     2518.0,
-     2411.0
-    ],
-    "blur, 0.7 pixel": [
-     2840.0,
-     2840.0
-    ],
-    "blur, 1.0 pixel": [
-     2904.0,
-     2904.0
-    ],
-    "smoothing over 3 bands": [
-     1511.0,
-     1511.0
-    ],
-    "smoothing over 5 bands": [
-     2281.0,
-     2281.0
-    ],
-    "spectrum moved by half a band": [
-     1937.0,
-     1937.0
-    ],
-    "one band group 20% too bright": [
-     2642.0,
-     2642.0
-    ],
-    "3 flipped bits": [
-     0.0,
-     0.0
-    ],
-    "30 flipped bits": [
-     0.0,
-     0.0
-    ],
-    "300 flipped bits": [
-     0.0,
-     0.0
-    ]
-   },
-   "scenes": {
-    "indian_pines": [
-     32.0,
-     0.0
-    ],
-    "salinas": [
-     192.0,
-     15.0
-    ],
-    "pavia_u": [
-     380.0,
-     7.0
-    ],
-    "potsdam": [
-     108.0,
-     5.0
-    ],
-    "botswana": [
-     736.0,
-     11.0
-    ],
-    "nefeli": [
-     336.0,
-     35.0
-    ],
-    "ksc": [
-     608.0,
-     60.0
-    ],
-    "dc_mall": [
-     720.0,
-     43.0
-    ]
-   }
-  },
-  {
-   "way": "relative",
-   "share": 0.95,
-   "noticed": 0.9975951421872182,
-   "false_alarms": 0.06908740359897173,
-   "damaged": 16633,
-   "healthy": 3112,
-   "kinds": {
-    "healthy": [
-     0.0,
-     0.0
-    ],
-    "blur, 0.5 pixel": [
-     2518.0,
-     2488.0
-    ],
-    "blur, 0.7 pixel": [
-     2840.0,
-     2833.0
-    ],
-    "blur, 1.0 pixel": [
-     2904.0,
-     2901.0
-    ],
-    "smoothing over 3 bands": [
-     1511.0,
-     1511.0
-    ],
-    "smoothing over 5 bands": [
-     2281.0,
-     2281.0
-    ],
-    "spectrum moved by half a band": [
-     1937.0,
-     1937.0
-    ],
-    "one band group 20% too bright": [
-     2642.0,
-     2642.0
-    ],
-    "3 flipped bits": [
-     0.0,
-     0.0
-    ],
-    "30 flipped bits": [
-     0.0,
-     0.0
-    ],
-    "300 flipped bits": [
-     0.0,
-     0.0
-    ]
-   },
-   "scenes": {
-    "indian_pines": [
-     32.0,
-     0.0
-    ],
-    "salinas": [
-     192.0,
-     32.0
-    ],
-    "pavia_u": [
-     380.0,
-     30.0
+     58.0
     ],
     "potsdam": [
      108.0,
@@ -389,28 +213,28 @@
     ],
     "botswana": [
      736.0,
-     7.0
+     15.0
     ],
     "nefeli": [
      336.0,
-     11.0
+     27.0
     ],
     "ksc": [
      608.0,
-     32.0
+     49.0
     ],
     "dc_mall": [
      720.0,
-     93.0
+     82.0
     ]
    }
   },
   {
    "way": "fixed",
-   "share": 0.98,
-   "noticed": 0.9872542535922564,
-   "false_alarms": 0.02410025706940874,
-   "damaged": 16633,
+   "share": 0.95,
+   "noticed": 0.9918684274883834,
+   "false_alarms": 0.057519280205655526,
+   "damaged": 16356,
    "healthy": 3112,
    "kinds": {
     "healthy": [
@@ -418,32 +242,32 @@
      0.0
     ],
     "blur, 0.5 pixel": [
-     2518.0,
-     2324.0
+     2488.0,
+     2356.0
     ],
     "blur, 0.7 pixel": [
-     2840.0,
-     2822.0
+     2835.0,
+     2834.0
     ],
     "blur, 1.0 pixel": [
      2904.0,
      2904.0
     ],
     "smoothing over 3 bands": [
-     1511.0,
-     1511.0
+     1475.0,
+     1475.0
     ],
     "smoothing over 5 bands": [
-     2281.0,
-     2281.0
+     2194.0,
+     2194.0
     ],
     "spectrum moved by half a band": [
-     1937.0,
-     1937.0
+     1853.0,
+     1853.0
     ],
     "one band group 20% too bright": [
-     2642.0,
-     2642.0
+     2607.0,
+     2607.0
     ],
     "3 flipped bits": [
      0.0,
@@ -465,15 +289,103 @@
     ],
     "salinas": [
      192.0,
-     7.0
+     14.0
     ],
     "pavia_u": [
      380.0,
-     0.0
+     9.0
     ],
     "potsdam": [
      108.0,
-     2.0
+     3.0
+    ],
+    "botswana": [
+     736.0,
+     15.0
+    ],
+    "nefeli": [
+     336.0,
+     35.0
+    ],
+    "ksc": [
+     608.0,
+     64.0
+    ],
+    "dc_mall": [
+     720.0,
+     39.0
+    ]
+   }
+  },
+  {
+   "way": "relative",
+   "share": 0.95,
+   "noticed": 0.9964539007092199,
+   "false_alarms": 0.060411311053984576,
+   "damaged": 16356,
+   "healthy": 3112,
+   "kinds": {
+    "healthy": [
+     0.0,
+     0.0
+    ],
+    "blur, 0.5 pixel": [
+     2488.0,
+     2440.0
+    ],
+    "blur, 0.7 pixel": [
+     2835.0,
+     2826.0
+    ],
+    "blur, 1.0 pixel": [
+     2904.0,
+     2903.0
+    ],
+    "smoothing over 3 bands": [
+     1475.0,
+     1475.0
+    ],
+    "smoothing over 5 bands": [
+     2194.0,
+     2194.0
+    ],
+    "spectrum moved by half a band": [
+     1853.0,
+     1853.0
+    ],
+    "one band group 20% too bright": [
+     2607.0,
+     2607.0
+    ],
+    "3 flipped bits": [
+     0.0,
+     0.0
+    ],
+    "30 flipped bits": [
+     0.0,
+     0.0
+    ],
+    "300 flipped bits": [
+     0.0,
+     0.0
+    ]
+   },
+   "scenes": {
+    "indian_pines": [
+     32.0,
+     0.0
+    ],
+    "salinas": [
+     192.0,
+     37.0
+    ],
+    "pavia_u": [
+     380.0,
+     38.0
+    ],
+    "potsdam": [
+     108.0,
+     7.0
     ],
     "botswana": [
      736.0,
@@ -481,99 +393,11 @@
     ],
     "nefeli": [
      336.0,
-     9.0
+     10.0
     ],
     "ksc": [
      608.0,
-     28.0
-    ],
-    "dc_mall": [
-     720.0,
-     23.0
-    ]
-   }
-  },
-  {
-   "way": "relative",
-   "share": 0.98,
-   "noticed": 0.9952504058197559,
-   "false_alarms": 0.03631105398457583,
-   "damaged": 16633,
-   "healthy": 3112,
-   "kinds": {
-    "healthy": [
-     0.0,
-     0.0
-    ],
-    "blur, 0.5 pixel": [
-     2518.0,
-     2462.0
-    ],
-    "blur, 0.7 pixel": [
-     2840.0,
-     2824.0
-    ],
-    "blur, 1.0 pixel": [
-     2904.0,
-     2898.0
-    ],
-    "smoothing over 3 bands": [
-     1511.0,
-     1511.0
-    ],
-    "smoothing over 5 bands": [
-     2281.0,
-     2281.0
-    ],
-    "spectrum moved by half a band": [
-     1937.0,
-     1936.0
-    ],
-    "one band group 20% too bright": [
-     2642.0,
-     2642.0
-    ],
-    "3 flipped bits": [
-     0.0,
-     0.0
-    ],
-    "30 flipped bits": [
-     0.0,
-     0.0
-    ],
-    "300 flipped bits": [
-     0.0,
-     0.0
-    ]
-   },
-   "scenes": {
-    "indian_pines": [
-     32.0,
-     0.0
-    ],
-    "salinas": [
-     192.0,
-     15.0
-    ],
-    "pavia_u": [
-     380.0,
-     11.0
-    ],
-    "potsdam": [
-     108.0,
-     9.0
-    ],
-    "botswana": [
-     736.0,
-     5.0
-    ],
-    "nefeli": [
-     336.0,
-     2.0
-    ],
-    "ksc": [
-     608.0,
-     15.0
+     34.0
     ],
     "dc_mall": [
      720.0,
@@ -583,10 +407,10 @@
   },
   {
    "way": "fixed",
-   "share": 0.99,
-   "noticed": 0.9823242950760537,
-   "false_alarms": 0.010925449871465296,
-   "damaged": 16633,
+   "share": 0.98,
+   "noticed": 0.9850819271215456,
+   "false_alarms": 0.02281491002570694,
+   "damaged": 16356,
    "healthy": 3112,
    "kinds": {
     "healthy": [
@@ -594,32 +418,32 @@
      0.0
     ],
     "blur, 0.5 pixel": [
-     2518.0,
-     2281.0
+     2488.0,
+     2282.0
     ],
     "blur, 0.7 pixel": [
-     2840.0,
-     2790.0
+     2835.0,
+     2799.0
     ],
     "blur, 1.0 pixel": [
      2904.0,
-     2898.0
+     2902.0
     ],
     "smoothing over 3 bands": [
-     1511.0,
-     1511.0
+     1475.0,
+     1475.0
     ],
     "smoothing over 5 bands": [
-     2281.0,
-     2281.0
+     2194.0,
+     2194.0
     ],
     "spectrum moved by half a band": [
-     1937.0,
-     1937.0
+     1853.0,
+     1853.0
     ],
     "one band group 20% too bright": [
-     2642.0,
-     2641.0
+     2607.0,
+     2607.0
     ],
     "3 flipped bits": [
      0.0,
@@ -641,7 +465,7 @@
     ],
     "salinas": [
      192.0,
-     4.0
+     7.0
     ],
     "pavia_u": [
      380.0,
@@ -653,11 +477,187 @@
     ],
     "botswana": [
      736.0,
-     3.0
+     5.0
     ],
     "nefeli": [
      336.0,
-     5.0
+     9.0
+    ],
+    "ksc": [
+     608.0,
+     27.0
+    ],
+    "dc_mall": [
+     720.0,
+     21.0
+    ]
+   }
+  },
+  {
+   "way": "relative",
+   "share": 0.98,
+   "noticed": 0.9875886524822695,
+   "false_alarms": 0.027634961439588688,
+   "damaged": 16356,
+   "healthy": 3112,
+   "kinds": {
+    "healthy": [
+     0.0,
+     0.0
+    ],
+    "blur, 0.5 pixel": [
+     2488.0,
+     2309.0
+    ],
+    "blur, 0.7 pixel": [
+     2835.0,
+     2817.0
+    ],
+    "blur, 1.0 pixel": [
+     2904.0,
+     2901.0
+    ],
+    "smoothing over 3 bands": [
+     1475.0,
+     1475.0
+    ],
+    "smoothing over 5 bands": [
+     2194.0,
+     2194.0
+    ],
+    "spectrum moved by half a band": [
+     1853.0,
+     1850.0
+    ],
+    "one band group 20% too bright": [
+     2607.0,
+     2607.0
+    ],
+    "3 flipped bits": [
+     0.0,
+     0.0
+    ],
+    "30 flipped bits": [
+     0.0,
+     0.0
+    ],
+    "300 flipped bits": [
+     0.0,
+     0.0
+    ]
+   },
+   "scenes": {
+    "indian_pines": [
+     32.0,
+     0.0
+    ],
+    "salinas": [
+     192.0,
+     17.0
+    ],
+    "pavia_u": [
+     380.0,
+     18.0
+    ],
+    "potsdam": [
+     108.0,
+     3.0
+    ],
+    "botswana": [
+     736.0,
+     6.0
+    ],
+    "nefeli": [
+     336.0,
+     3.0
+    ],
+    "ksc": [
+     608.0,
+     10.0
+    ],
+    "dc_mall": [
+     720.0,
+     29.0
+    ]
+   }
+  },
+  {
+   "way": "fixed",
+   "share": 0.99,
+   "noticed": 0.9776840303252629,
+   "false_alarms": 0.010925449871465296,
+   "damaged": 16356,
+   "healthy": 3112,
+   "kinds": {
+    "healthy": [
+     0.0,
+     0.0
+    ],
+    "blur, 0.5 pixel": [
+     2488.0,
+     2226.0
+    ],
+    "blur, 0.7 pixel": [
+     2835.0,
+     2747.0
+    ],
+    "blur, 1.0 pixel": [
+     2904.0,
+     2895.0
+    ],
+    "smoothing over 3 bands": [
+     1475.0,
+     1474.0
+    ],
+    "smoothing over 5 bands": [
+     2194.0,
+     2194.0
+    ],
+    "spectrum moved by half a band": [
+     1853.0,
+     1850.0
+    ],
+    "one band group 20% too bright": [
+     2607.0,
+     2605.0
+    ],
+    "3 flipped bits": [
+     0.0,
+     0.0
+    ],
+    "30 flipped bits": [
+     0.0,
+     0.0
+    ],
+    "300 flipped bits": [
+     0.0,
+     0.0
+    ]
+   },
+   "scenes": {
+    "indian_pines": [
+     32.0,
+     0.0
+    ],
+    "salinas": [
+     192.0,
+     2.0
+    ],
+    "pavia_u": [
+     380.0,
+     0.0
+    ],
+    "potsdam": [
+     108.0,
+     2.0
+    ],
+    "botswana": [
+     736.0,
+     4.0
+    ],
+    "nefeli": [
+     336.0,
+     6.0
     ],
     "ksc": [
      608.0,
@@ -672,9 +672,9 @@
   {
    "way": "relative",
    "share": 0.99,
-   "noticed": 0.9888174111705645,
-   "false_alarms": 0.019280205655526992,
-   "damaged": 16633,
+   "noticed": 0.979212521398875,
+   "false_alarms": 0.016709511568123392,
+   "damaged": 16356,
    "healthy": 3112,
    "kinds": {
     "healthy": [
@@ -682,32 +682,32 @@
      0.0
     ],
     "blur, 0.5 pixel": [
-     2518.0,
-     2385.0
+     2488.0,
+     2225.0
     ],
     "blur, 0.7 pixel": [
-     2840.0,
-     2813.0
+     2835.0,
+     2786.0
     ],
     "blur, 1.0 pixel": [
      2904.0,
      2895.0
     ],
     "smoothing over 3 bands": [
-     1511.0,
-     1510.0
+     1475.0,
+     1473.0
     ],
     "smoothing over 5 bands": [
-     2281.0,
-     2281.0
+     2194.0,
+     2194.0
     ],
     "spectrum moved by half a band": [
-     1937.0,
-     1921.0
+     1853.0,
+     1837.0
     ],
     "one band group 20% too bright": [
-     2642.0,
-     2642.0
+     2607.0,
+     2606.0
     ],
     "3 flipped bits": [
      0.0,
@@ -729,19 +729,19 @@
     ],
     "salinas": [
      192.0,
-     10.0
+     9.0
     ],
     "pavia_u": [
      380.0,
-     3.0
+     10.0
     ],
     "potsdam": [
      108.0,
-     4.0
+     2.0
     ],
     "botswana": [
      736.0,
-     5.0
+     4.0
     ],
     "nefeli": [
      336.0,
@@ -753,16 +753,16 @@
     ],
     "dc_mall": [
      720.0,
-     34.0
+     23.0
     ]
    }
   },
   {
    "way": "fixed",
    "share": 0.995,
-   "noticed": 0.9704202489027837,
-   "false_alarms": 0.006426735218508998,
-   "damaged": 16633,
+   "noticed": 0.9631327953044754,
+   "false_alarms": 0.006105398457583547,
+   "damaged": 16356,
    "healthy": 3112,
    "kinds": {
     "healthy": [
@@ -770,32 +770,32 @@
      0.0
     ],
     "blur, 0.5 pixel": [
-     2518.0,
-     2219.0
+     2488.0,
+     2134.0
     ],
     "blur, 0.7 pixel": [
-     2840.0,
-     2707.0
+     2835.0,
+     2671.0
     ],
     "blur, 1.0 pixel": [
      2904.0,
-     2887.0
+     2875.0
     ],
     "smoothing over 3 bands": [
-     1511.0,
-     1508.0
+     1475.0,
+     1469.0
     ],
     "smoothing over 5 bands": [
-     2281.0,
-     2280.0
+     2194.0,
+     2192.0
     ],
     "spectrum moved by half a band": [
-     1937.0,
-     1910.0
+     1853.0,
+     1817.0
     ],
     "one band group 20% too bright": [
-     2642.0,
-     2630.0
+     2607.0,
+     2595.0
     ],
     "3 flipped bits": [
      0.0,
@@ -825,7 +825,7 @@
     ],
     "potsdam": [
      108.0,
-     1.0
+     0.0
     ],
     "botswana": [
      736.0,
@@ -833,11 +833,11 @@
     ],
     "nefeli": [
      336.0,
-     2.0
+     1.0
     ],
     "ksc": [
      608.0,
-     2.0
+     3.0
     ],
     "dc_mall": [
      720.0,
@@ -848,9 +848,9 @@
   {
    "way": "relative",
    "share": 0.995,
-   "noticed": 0.976312150544099,
-   "false_alarms": 0.011568123393316195,
-   "damaged": 16633,
+   "noticed": 0.9654561017363659,
+   "false_alarms": 0.007069408740359897,
+   "damaged": 16356,
    "healthy": 3112,
    "kinds": {
     "healthy": [
@@ -858,32 +858,32 @@
      0.0
     ],
     "blur, 0.5 pixel": [
-     2518.0,
-     2246.0
+     2488.0,
+     2125.0
     ],
     "blur, 0.7 pixel": [
-     2840.0,
-     2796.0
+     2835.0,
+     2727.0
     ],
     "blur, 1.0 pixel": [
      2904.0,
-     2885.0
+     2884.0
     ],
     "smoothing over 3 bands": [
-     1511.0,
-     1504.0
+     1475.0,
+     1459.0
     ],
     "smoothing over 5 bands": [
-     2281.0,
-     2281.0
+     2194.0,
+     2189.0
     ],
     "spectrum moved by half a band": [
-     1937.0,
-     1888.0
+     1853.0,
+     1810.0
     ],
     "one band group 20% too bright": [
-     2642.0,
-     2639.0
+     2607.0,
+     2597.0
     ],
     "3 flipped bits": [
      0.0,
@@ -905,11 +905,11 @@
     ],
     "salinas": [
      192.0,
-     6.0
+     7.0
     ],
     "pavia_u": [
      380.0,
-     0.0
+     1.0
     ],
     "potsdam": [
      108.0,
@@ -917,19 +917,19 @@
     ],
     "botswana": [
      736.0,
-     2.0
+     1.0
     ],
     "nefeli": [
      336.0,
-     1.0
+     0.0
     ],
     "ksc": [
      608.0,
-     2.0
+     1.0
     ],
     "dc_mall": [
      720.0,
-     25.0
+     12.0
     ]
    }
   }
