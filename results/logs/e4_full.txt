@@ -226,3 +226,114 @@ cnn_64x6_30000steps_seed2: result exists
 | botswana dark   | 20.62     | 33.68            | +1.44 ± 0.01 | +1.04 ± 0.05 | +0.40 ± 0.04 (95% range +0.29 to +0.51) | -0.05 ± 0.06              | +4.92                     |
 | botswana faults | 26.25     | 36.44            | +0.69 ± 0.01 | +0.57 ± 0.03 | +0.13 ± 0.04 (95% range +0.02 to +0.23) | -0.02 ± 0.01              | +3.08                     |
 | botswana mixed  | 22.56     | 34.40            | +0.67 ± 0.00 | +0.46 ± 0.03 | +0.21 ± 0.03 (95% range +0.13 to +0.29) | -0.03 ± 0.03              | +3.32                     |
+
+===== e4_full   2027-01-02 00:01   code 5643862   --preset full
+training scenes: indian_pines, salinas, pavia_u, pavia_c, ksc, cuprite, dc_mall, dioni, loukia, erato, kirki 
+validation: nefeli 
+test: potsdam, botswana
+  prepared nefeli, draw 1 of 1
+qmcan_64x6_30000steps_seed0: already trained
+  potsdam   normal  linear 44.38  network +0.32, with trust factors +0.32, in INT8 +0.25  angle 0.929 -> 0.912, with trust factors 0.912
+  potsdam   dark    linear 38.46  network +1.20, with trust factors +1.22, in INT8 +1.12  angle 1.573 -> 1.473, with trust factors 1.472
+  potsdam   faults  linear 42.43  network +0.26, with trust factors +0.26, in INT8 +0.27  angle 0.938 -> 0.921, with trust factors 0.921
+  potsdam   mixed   linear 37.09  network +1.22, with trust factors +1.22, in INT8 +1.21  angle 2.952 -> 2.390, with trust factors 2.390
+  botswana  normal  linear 37.28  network +0.59, with trust factors +0.61, in INT8 +0.59  angle 1.103 -> 1.012, with trust factors 1.010
+  botswana  dark    linear 33.68  network +1.45, with trust factors +1.47, in INT8 +1.45  angle 1.673 -> 1.365, with trust factors 1.363
+  botswana  faults  linear 36.44  network +0.70, with trust factors +0.73, in INT8 +0.71  angle 1.111 -> 1.019, with trust factors 1.017
+  botswana  mixed   linear 34.40  network +0.68, with trust factors +0.68, in INT8 +0.66  angle 1.636 -> 1.453, with trust factors 1.453
+saved results\e4\qmcan_64x6_30000steps_seed0.json
+cnn_64x6_30000steps_seed0: already trained
+  potsdam   normal  linear 44.38  network +0.12, with trust factors +0.18, in INT8 +0.16  angle 0.929 -> 0.945, with trust factors 0.934
+  potsdam   dark    linear 38.46  network +0.93, with trust factors +0.95, in INT8 +0.90  angle 1.573 -> 1.505, with trust factors 1.505
+  potsdam   faults  linear 42.43  network +0.10, with trust factors +0.14, in INT8 +0.13  angle 0.938 -> 0.955, with trust factors 0.942
+  potsdam   mixed   linear 37.09  network +1.08, with trust factors +1.09, in INT8 +1.08  angle 2.952 -> 2.412, with trust factors 2.409
+  botswana  normal  linear 37.28  network +0.45, with trust factors +0.47, in INT8 +0.43  angle 1.103 -> 1.037, with trust factors 1.035
+  botswana  dark    linear 33.68  network +1.09, with trust factors +1.12, in INT8 +1.12  angle 1.673 -> 1.441, with trust factors 1.436
+  botswana  faults  linear 36.44  network +0.53, with trust factors +0.54, in INT8 +0.50  angle 1.111 -> 1.043, with trust factors 1.041
+  botswana  mixed   linear 34.40  network +0.44, with trust factors +0.45, in INT8 +0.43  angle 1.636 -> 1.510, with trust factors 1.508
+saved results\e4\cnn_64x6_30000steps_seed0.json
+qmcan_64x6_30000steps_seed1: already trained
+  potsdam   normal  linear 44.38  network +0.33, with trust factors +0.33, in INT8 +0.26  angle 0.929 -> 0.910, with trust factors 0.910
+  potsdam   dark    linear 38.46  network +1.22, with trust factors +1.23, in INT8 +1.12  angle 1.573 -> 1.474, with trust factors 1.474
+  potsdam   faults  linear 42.43  network +0.26, with trust factors +0.26, in INT8 +0.24  angle 0.938 -> 0.920, with trust factors 0.920
+  potsdam   mixed   linear 37.09  network +1.17, with trust factors +1.17, in INT8 +1.17  angle 2.952 -> 2.399, with trust factors 2.399
+  botswana  normal  linear 37.28  network +0.59, with trust factors +0.61, in INT8 +0.60  angle 1.103 -> 1.010, with trust factors 1.008
+  botswana  dark    linear 33.68  network +1.43, with trust factors +1.45, in INT8 +1.43  angle 1.673 -> 1.367, with trust factors 1.364
+  botswana  faults  linear 36.44  network +0.69, with trust factors +0.72, in INT8 +0.70  angle 1.111 -> 1.017, with trust factors 1.015
+  botswana  mixed   linear 34.40  network +0.67, with trust factors +0.68, in INT8 +0.67  angle 1.636 -> 1.452, with trust factors 1.452
+saved results\e4\qmcan_64x6_30000steps_seed1.json
+cnn_64x6_30000steps_seed1: already trained
+  potsdam   normal  linear 44.38  network +0.10, with trust factors +0.17, in INT8 +0.15  angle 0.929 -> 0.953, with trust factors 0.937
+  potsdam   dark    linear 38.46  network +0.90, with trust factors +0.93, in INT8 +0.90  angle 1.573 -> 1.509, with trust factors 1.508
+  potsdam   faults  linear 42.43  network +0.08, with trust factors +0.14, in INT8 +0.13  angle 0.938 -> 0.960, with trust factors 0.942
+  potsdam   mixed   linear 37.09  network +1.11, with trust factors +1.14, in INT8 +1.12  angle 2.952 -> 2.410, with trust factors 2.402
+  botswana  normal  linear 37.28  network +0.44, with trust factors +0.48, in INT8 +0.45  angle 1.103 -> 1.036, with trust factors 1.033
+  botswana  dark    linear 33.68  network +0.99, with trust factors +1.04, in INT8 +1.00  angle 1.673 -> 1.454, with trust factors 1.447
+  botswana  faults  linear 36.44  network +0.59, with trust factors +0.62, in INT8 +0.60  angle 1.111 -> 1.041, with trust factors 1.038
+  botswana  mixed   linear 34.40  network +0.45, with trust factors +0.46, in INT8 +0.44  angle 1.636 -> 1.514, with trust factors 1.512
+saved results\e4\cnn_64x6_30000steps_seed1.json
+qmcan_64x6_30000steps_seed2: already trained
+  potsdam   normal  linear 44.38  network +0.34, with trust factors +0.34, in INT8 +0.26  angle 0.929 -> 0.911, with trust factors 0.911
+  potsdam   dark    linear 38.46  network +1.17, with trust factors +1.21, in INT8 +1.13  angle 1.573 -> 1.468, with trust factors 1.467
+  potsdam   faults  linear 42.43  network +0.30, with trust factors +0.30, in INT8 +0.25  angle 0.938 -> 0.917, with trust factors 0.917
+  potsdam   mixed   linear 37.09  network +1.21, with trust factors +1.21, in INT8 +1.20  angle 2.952 -> 2.402, with trust factors 2.402
+  botswana  normal  linear 37.28  network +0.58, with trust factors +0.62, in INT8 +0.60  angle 1.103 -> 1.011, with trust factors 1.009
+  botswana  dark    linear 33.68  network +1.45, with trust factors +1.48, in INT8 +1.46  angle 1.673 -> 1.365, with trust factors 1.360
+  botswana  faults  linear 36.44  network +0.68, with trust factors +0.71, in INT8 +0.70  angle 1.111 -> 1.018, with trust factors 1.016
+  botswana  mixed   linear 34.40  network +0.67, with trust factors +0.67, in INT8 +0.66  angle 1.636 -> 1.454, with trust factors 1.454
+saved results\e4\qmcan_64x6_30000steps_seed2.json
+cnn_64x6_30000steps_seed2: already trained
+  potsdam   normal  linear 44.38  network +0.08, with trust factors +0.16, in INT8 +0.14  angle 0.929 -> 0.953, with trust factors 0.939
+  potsdam   dark    linear 38.46  network +0.91, with trust factors +0.93, in INT8 +0.89  angle 1.573 -> 1.507, with trust factors 1.506
+  potsdam   faults  linear 42.43  network +0.07, with trust factors +0.12, in INT8 +0.12  angle 0.938 -> 0.960, with trust factors 0.943
+  potsdam   mixed   linear 37.09  network +1.13, with trust factors +1.16, in INT8 +1.15  angle 2.952 -> 2.407, with trust factors 2.400
+  botswana  normal  linear 37.28  network +0.45, with trust factors +0.48, in INT8 +0.48  angle 1.103 -> 1.034, with trust factors 1.031
+  botswana  dark    linear 33.68  network +1.03, with trust factors +1.07, in INT8 +0.91  angle 1.673 -> 1.447, with trust factors 1.442
+  botswana  faults  linear 36.44  network +0.59, with trust factors +0.61, in INT8 +0.60  angle 1.111 -> 1.040, with trust factors 1.038
+  botswana  mixed   linear 34.40  network +0.49, with trust factors +0.50, in INT8 +0.40  angle 1.636 -> 1.506, with trust factors 1.504
+saved results\e4\cnn_64x6_30000steps_seed2.json
+
+## E4. Is attention worth its cost?
+
+### 32 channels, 3 blocks, 12000 steps of 8 crops, spectral angle in the loss with weight 0.0. Seeds: QMCAN [0, 1, 2], CNN [0, 1, 2]
+
+The networks as they are
+
+| unseen scene    | noisy, dB | linear stage, dB | gain QMCAN   | gain CNN     | QMCAN minus CNN                         | INT8 minus full precision | gain of a perfect network | degrees: linear, QMCAN, CNN |
+|-----------------|-----------|------------------|--------------|--------------|-----------------------------------------|---------------------------|---------------------------|-----------------------------|
+| potsdam normal  | 34.39     | 44.38            | +0.05 ± 0.00 | -0.01 ± 0.02 | +0.06 ± 0.02 (95% range +0.02 to +0.11) | -0.04 ± 0.03              | +2.92                     | 0.929, 0.959, 0.956         |
+| potsdam dark    | 24.31     | 38.46            | +1.00 ± 0.01 | +0.81 ± 0.00 | +0.19 ± 0.01 (95% range +0.15 to +0.22) | -0.03 ± 0.01              | +7.26                     | 1.573, 1.505, 1.512         |
+| potsdam faults  | 32.00     | 42.43            | +0.10 ± 0.01 | +0.04 ± 0.01 | +0.05 ± 0.02 (95% range +0.01 to +0.09) | -0.03 ± 0.02              | +4.86                     | 0.938, 0.965, 0.963         |
+| potsdam mixed   | 26.82     | 37.09            | +0.93 ± 0.05 | +0.86 ± 0.01 | +0.07 ± 0.06 (95% range -0.08 to +0.22) | -0.01 ± 0.01              | +4.37                     | 2.952, 2.498, 2.446         |
+| botswana normal | 28.80     | 37.28            | +0.51 ± 0.01 | +0.37 ± 0.00 | +0.14 ± 0.00 (95% range +0.13 to +0.15) | -0.01 ± 0.00              | +2.25                     | 1.103, 1.026, 1.050         |
+| botswana dark   | 20.62     | 33.68            | +1.20 ± 0.03 | +0.90 ± 0.02 | +0.30 ± 0.01 (95% range +0.28 to +0.32) | -0.01 ± 0.00              | +4.92                     | 1.673, 1.413, 1.475         |
+| botswana faults | 26.25     | 36.44            | +0.51 ± 0.01 | +0.41 ± 0.00 | +0.10 ± 0.01 (95% range +0.08 to +0.13) | -0.01 ± 0.00              | +3.08                     | 1.111, 1.032, 1.056         |
+| botswana mixed  | 22.56     | 34.40            | +0.45 ± 0.02 | +0.37 ± 0.03 | +0.08 ± 0.04 (95% range -0.03 to +0.19) | -0.00 ± 0.00              | +3.32                     | 1.636, 1.506, 1.530         |
+
+### 64 channels, 6 blocks, 30000 steps of 8 crops, spectral angle in the loss with weight 0.0. Seeds: QMCAN [0, 1, 2], CNN [0, 1, 2]
+
+The networks as they are
+
+| unseen scene    | noisy, dB | linear stage, dB | gain QMCAN   | gain CNN     | QMCAN minus CNN                         | INT8 minus full precision | gain of a perfect network | degrees: linear, QMCAN, CNN |
+|-----------------|-----------|------------------|--------------|--------------|-----------------------------------------|---------------------------|---------------------------|-----------------------------|
+| potsdam normal  | 34.39     | 44.38            | +0.33 ± 0.01 | +0.10 ± 0.02 | +0.23 ± 0.03 (95% range +0.16 to +0.30) | -0.05 ± 0.04              | +2.92                     | 0.929, 0.911, 0.950         |
+| potsdam dark    | 24.31     | 38.46            | +1.20 ± 0.03 | +0.91 ± 0.01 | +0.28 ± 0.03 (95% range +0.21 to +0.36) | -0.08 ± 0.04              | +7.26                     | 1.573, 1.472, 1.507         |
+| potsdam faults  | 32.00     | 42.43            | +0.27 ± 0.02 | +0.08 ± 0.02 | +0.19 ± 0.03 (95% range +0.10 to +0.28) | -0.02 ± 0.02              | +4.86                     | 0.938, 0.919, 0.958         |
+| potsdam mixed   | 26.82     | 37.09            | +1.20 ± 0.03 | +1.11 ± 0.03 | +0.09 ± 0.04 (95% range -0.02 to +0.19) | -0.01 ± 0.00              | +4.37                     | 2.952, 2.397, 2.410         |
+| botswana normal | 28.80     | 37.28            | +0.59 ± 0.00 | +0.45 ± 0.01 | +0.14 ± 0.01 (95% range +0.12 to +0.16) | -0.02 ± 0.01              | +2.25                     | 1.103, 1.011, 1.036         |
+| botswana dark   | 20.62     | 33.68            | +1.44 ± 0.01 | +1.04 ± 0.05 | +0.40 ± 0.04 (95% range +0.29 to +0.51) | -0.05 ± 0.06              | +4.92                     | 1.673, 1.365, 1.447         |
+| botswana faults | 26.25     | 36.44            | +0.69 ± 0.01 | +0.57 ± 0.03 | +0.13 ± 0.04 (95% range +0.02 to +0.23) | -0.02 ± 0.01              | +3.08                     | 1.111, 1.018, 1.041         |
+| botswana mixed  | 22.56     | 34.40            | +0.67 ± 0.00 | +0.46 ± 0.03 | +0.21 ± 0.03 (95% range +0.13 to +0.29) | -0.03 ± 0.03              | +3.32                     | 1.636, 1.453, 1.510         |
+
+With trust factors (iirs/trust.py)
+
+| unseen scene    | noisy, dB | linear stage, dB | gain QMCAN   | gain CNN     | QMCAN minus CNN                         | INT8 minus full precision | gain of a perfect network | degrees: linear, QMCAN, CNN |
+|-----------------|-----------|------------------|--------------|--------------|-----------------------------------------|---------------------------|---------------------------|-----------------------------|
+| potsdam normal  | 34.39     | 44.38            | +0.33 ± 0.01 | +0.17 ± 0.01 | +0.16 ± 0.02 (95% range +0.12 to +0.21) | -0.05 ± 0.03              | +2.92                     | 0.929, 0.911, 0.937         |
+| potsdam dark    | 24.31     | 38.46            | +1.22 ± 0.01 | +0.94 ± 0.01 | +0.28 ± 0.01 (95% range +0.25 to +0.32) | -0.07 ± 0.03              | +7.26                     | 1.573, 1.471, 1.507         |
+| potsdam faults  | 32.00     | 42.43            | +0.27 ± 0.02 | +0.14 ± 0.01 | +0.14 ± 0.03 (95% range +0.06 to +0.21) | -0.01 ± 0.02              | +4.86                     | 0.938, 0.919, 0.942         |
+| potsdam mixed   | 26.82     | 37.09            | +1.20 ± 0.03 | +1.13 ± 0.04 | +0.07 ± 0.05 (95% range -0.05 to +0.19) | -0.01 ± 0.01              | +4.37                     | 2.952, 2.397, 2.404         |
+| botswana normal | 28.80     | 37.28            | +0.61 ± 0.00 | +0.47 ± 0.01 | +0.14 ± 0.01 (95% range +0.12 to +0.16) | -0.02 ± 0.01              | +2.25                     | 1.103, 1.009, 1.033         |
+| botswana dark   | 20.62     | 33.68            | +1.47 ± 0.02 | +1.08 ± 0.04 | +0.39 ± 0.04 (95% range +0.29 to +0.49) | -0.05 ± 0.06              | +4.92                     | 1.673, 1.362, 1.442         |
+| botswana faults | 26.25     | 36.44            | +0.72 ± 0.01 | +0.59 ± 0.04 | +0.13 ± 0.05 (95% range +0.01 to +0.25) | -0.02 ± 0.01              | +3.08                     | 1.111, 1.016, 1.039         |
+| botswana mixed  | 22.56     | 34.40            | +0.68 ± 0.01 | +0.47 ± 0.03 | +0.20 ± 0.03 (95% range +0.12 to +0.29) | -0.03 ± 0.04              | +3.32                     | 1.636, 1.453, 1.508         |
