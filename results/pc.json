@@ -22,7 +22,7 @@
   "NVIDIA RTX 2000 Ada Generation",
   "580.97",
   "16380 MiB",
-  "1007 MiB"
+  "826 MiB"
  ],
  "torch": {
   "version": "2.16.0+cu132",
@@ -33,17 +33,17 @@
  "steps": {
   "small": {
    "batch": 8,
-   "qmcan_ms": 74,
+   "qmcan_ms": 30,
    "cnn_ms": 13,
-   "memory_gb": 1.0,
-   "hours_for_three_runs": 0.9
+   "memory_gb": 0.5,
+   "hours_for_three_runs": 0.4
   },
   "full": {
    "batch": 8,
-   "qmcan_ms": 318,
-   "cnn_ms": 19,
-   "memory_gb": 3.8,
-   "hours_for_three_runs": 8.4
+   "qmcan_ms": 116,
+   "cnn_ms": 18,
+   "memory_gb": 1.6,
+   "hours_for_three_runs": 3.3
   }
  },
  "advice": []
