@@ -1,0 +1,274 @@
+
+===== e4_tune   2027-01-02 00:36   code db2020c   
+qmcan_32x3_12000steps_seed0: already trained
+  nefeli    normal  linear 40.60  network +0.57, with trust factors +0.57, in INT8 +0.56  angle 1.421 -> 1.317, with trust factors 1.317
+  nefeli    dark    linear 36.74  network +1.43, with trust factors +1.43, in INT8 +1.42  angle 2.141 -> 1.700, with trust factors 1.700
+  nefeli    faults  linear 39.50  network +0.52, with trust factors +0.52, in INT8 +0.52  angle 1.430 -> 1.322, with trust factors 1.322
+  nefeli    mixed   linear 37.07  network +0.56, with trust factors +0.56, in INT8 +0.55  angle 2.573 -> 2.257, with trust factors 2.257
+saved results\tune\qmcan_32x3_12000steps_seed0.json
+cnn_32x3_12000steps_seed0: already trained
+  nefeli    normal  linear 40.60  network +0.45, with trust factors +0.45, in INT8 +0.44  angle 1.421 -> 1.333, with trust factors 1.333
+  nefeli    dark    linear 36.74  network +1.15, with trust factors +1.15, in INT8 +1.14  angle 2.141 -> 1.759, with trust factors 1.759
+  nefeli    faults  linear 39.50  network +0.45, with trust factors +0.45, in INT8 +0.44  angle 1.430 -> 1.338, with trust factors 1.338
+  nefeli    mixed   linear 37.07  network +0.44, with trust factors +0.44, in INT8 +0.44  angle 2.573 -> 2.313, with trust factors 2.313
+saved results\tune\cnn_32x3_12000steps_seed0.json
+  prepared indian_pines, draw 1 of 6
+  prepared indian_pines, draw 2 of 6
+  prepared indian_pines, draw 3 of 6
+  prepared indian_pines, draw 4 of 6
+  prepared indian_pines, draw 5 of 6
+  prepared indian_pines, draw 6 of 6
+  prepared salinas, draw 1 of 6
+  prepared salinas, draw 2 of 6
+  prepared salinas, draw 3 of 6
+  prepared salinas, draw 4 of 6
+  prepared salinas, draw 5 of 6
+  prepared salinas, draw 6 of 6
+  prepared pavia_u, draw 1 of 6
+  prepared pavia_u, draw 2 of 6
+  prepared pavia_u, draw 3 of 6
+  prepared pavia_u, draw 4 of 6
+  prepared pavia_u, draw 5 of 6
+  prepared pavia_u, draw 6 of 6
+  prepared pavia_c, draw 1 of 6
+  prepared pavia_c, draw 2 of 6
+  prepared pavia_c, draw 3 of 6
+  prepared pavia_c, draw 4 of 6
+  prepared pavia_c, draw 5 of 6
+  prepared pavia_c, draw 6 of 6
+  prepared ksc, draw 1 of 6
+  prepared ksc, draw 2 of 6
+  prepared ksc, draw 3 of 6
+  prepared ksc, draw 4 of 6
+  prepared ksc, draw 5 of 6
+  prepared ksc, draw 6 of 6
+  prepared cuprite, draw 1 of 6
+  prepared cuprite, draw 2 of 6
+  prepared cuprite, draw 3 of 6
+  prepared cuprite, draw 4 of 6
+  prepared cuprite, draw 5 of 6
+  prepared cuprite, draw 6 of 6
+  prepared dc_mall, draw 1 of 6
+  prepared dc_mall, draw 2 of 6
+  prepared dc_mall, draw 3 of 6
+  prepared dc_mall, draw 4 of 6
+  prepared dc_mall, draw 5 of 6
+  prepared dc_mall, draw 6 of 6
+  prepared dioni, draw 1 of 6
+  prepared dioni, draw 2 of 6
+  prepared dioni, draw 3 of 6
+  prepared dioni, draw 4 of 6
+  prepared dioni, draw 5 of 6
+  prepared dioni, draw 6 of 6
+  prepared loukia, draw 1 of 6
+  prepared loukia, draw 2 of 6
+  prepared loukia, draw 3 of 6
+  prepared loukia, draw 4 of 6
+  prepared loukia, draw 5 of 6
+  prepared loukia, draw 6 of 6
+  prepared erato, draw 1 of 6
+  prepared erato, draw 2 of 6
+  prepared erato, draw 3 of 6
+  prepared erato, draw 4 of 6
+  prepared erato, draw 5 of 6
+  prepared erato, draw 6 of 6
+  prepared kirki, draw 1 of 6
+  prepared kirki, draw 2 of 6
+  prepared kirki, draw 3 of 6
+  prepared kirki, draw 4 of 6
+  prepared kirki, draw 5 of 6
+  prepared kirki, draw 6 of 6
+qmcan_32x3_12000steps_angle-0.02_seed0: 63k weights, 158k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+  step    800  loss 0.3584  left on validation: error 0.801, angle 0.939  38 ms per step, 7 min to go
+  step   1600  loss 0.3200  left on validation: error 0.746, angle 0.933  39 ms per step, 7 min to go
+  step   2400  loss 0.3048  left on validation: error 0.710, angle 0.925  37 ms per step, 6 min to go
+  step   3200  loss 0.2949  left on validation: error 0.701, angle 0.922  38 ms per step, 6 min to go
+  step   4000  loss 0.2821  left on validation: error 0.701, angle 0.922  38 ms per step, 5 min to go
+  step   4800  loss 0.2827  left on validation: error 0.707, angle 0.916  38 ms per step, 5 min to go
+  step   5600  loss 0.2802  left on validation: error 0.689, angle 0.917  37 ms per step, 4 min to go
+  step   6400  loss 0.2721  left on validation: error 0.695, angle 0.914  38 ms per step, 4 min to go
+  step   7200  loss 0.2762  left on validation: error 0.682, angle 0.912  38 ms per step, 3 min to go
+  step   8000  loss 0.2712  left on validation: error 0.678, angle 0.913  38 ms per step, 3 min to go
+  step   8800  loss 0.2715  left on validation: error 0.680, angle 0.913  38 ms per step, 2 min to go
+  step   9600  loss 0.2712  left on validation: error 0.691, angle 0.911  38 ms per step, 2 min to go
+  step  10400  loss 0.2698  left on validation: error 0.675, angle 0.911  38 ms per step, 1 min to go
+  step  11200  loss 0.2700  left on validation: error 0.676, angle 0.911  38 ms per step, 1 min to go
+  step  12000  loss 0.2717  left on validation: error 0.677, angle 0.911  37 ms per step, 0 min to go
+  largest memory use 0.4 GB
+  nefeli    normal  linear 40.60  network +0.56, with trust factors +0.56, in INT8 +0.55  angle 1.421 -> 1.317, with trust factors 1.317
+  nefeli    dark    linear 36.74  network +1.39, with trust factors +1.39, in INT8 +1.38  angle 2.141 -> 1.702, with trust factors 1.702
+  nefeli    faults  linear 39.50  network +0.52, with trust factors +0.52, in INT8 +0.51  angle 1.430 -> 1.322, with trust factors 1.322
+  nefeli    mixed   linear 37.07  network +0.57, with trust factors +0.57, in INT8 +0.56  angle 2.573 -> 2.223, with trust factors 2.223
+saved results\tune\qmcan_32x3_12000steps_angle-0.02_seed0.json
+cnn_32x3_12000steps_angle-0.02_seed0: 80k weights, 158k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+  step    800  loss 0.3644  left on validation: error 0.824, angle 0.944  12 ms per step, 2 min to go
+  step   1600  loss 0.3309  left on validation: error 0.771, angle 0.950  11 ms per step, 2 min to go
+  step   2400  loss 0.3194  left on validation: error 0.749, angle 0.948  11 ms per step, 2 min to go
+  step   3200  loss 0.3122  left on validation: error 0.739, angle 0.944  12 ms per step, 2 min to go
+  step   4000  loss 0.3010  left on validation: error 0.740, angle 0.941  13 ms per step, 2 min to go
+  step   4800  loss 0.3038  left on validation: error 0.727, angle 0.938  13 ms per step, 2 min to go
+  step   5600  loss 0.3012  left on validation: error 0.730, angle 0.938  13 ms per step, 1 min to go
+  step   6400  loss 0.2933  left on validation: error 0.735, angle 0.936  13 ms per step, 1 min to go
+  step   7200  loss 0.2983  left on validation: error 0.722, angle 0.934  13 ms per step, 1 min to go
+  step   8000  loss 0.2942  left on validation: error 0.728, angle 0.936  14 ms per step, 1 min to go
+  step   8800  loss 0.2950  left on validation: error 0.726, angle 0.936  14 ms per step, 1 min to go
+  step   9600  loss 0.2945  left on validation: error 0.724, angle 0.933  13 ms per step, 1 min to go
+  step  10400  loss 0.2925  left on validation: error 0.721, angle 0.935  13 ms per step, 0 min to go
+  step  11200  loss 0.2919  left on validation: error 0.720, angle 0.934  13 ms per step, 0 min to go
+  step  12000  loss 0.2945  left on validation: error 0.721, angle 0.933  13 ms per step, 0 min to go
+  largest memory use 0.4 GB
+  nefeli    normal  linear 40.60  network +0.44, with trust factors +0.44, in INT8 +0.44  angle 1.421 -> 1.335, with trust factors 1.335
+  nefeli    dark    linear 36.74  network +1.15, with trust factors +1.15, in INT8 +1.15  angle 2.141 -> 1.753, with trust factors 1.753
+  nefeli    faults  linear 39.50  network +0.41, with trust factors +0.41, in INT8 +0.41  angle 1.430 -> 1.340, with trust factors 1.340
+  nefeli    mixed   linear 37.07  network +0.40, with trust factors +0.40, in INT8 +0.41  angle 2.573 -> 2.319, with trust factors 2.319
+saved results\tune\cnn_32x3_12000steps_angle-0.02_seed0.json
+qmcan_32x3_12000steps_angle-0.05_seed0: 63k weights, 158k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+  step    800  loss 0.4853  left on validation: error 0.821, angle 0.940  36 ms per step, 7 min to go
+  step   1600  loss 0.4373  left on validation: error 0.748, angle 0.932  38 ms per step, 7 min to go
+  step   2400  loss 0.4169  left on validation: error 0.723, angle 0.924  38 ms per step, 6 min to go
+  step   3200  loss 0.4049  left on validation: error 0.714, angle 0.922  38 ms per step, 6 min to go
+  step   4000  loss 0.3874  left on validation: error 0.707, angle 0.917  38 ms per step, 5 min to go
+  step   4800  loss 0.3924  left on validation: error 0.726, angle 0.916  38 ms per step, 5 min to go
+  step   5600  loss 0.3870  left on validation: error 0.711, angle 0.916  38 ms per step, 4 min to go
+  step   6400  loss 0.3767  left on validation: error 0.707, angle 0.913  38 ms per step, 4 min to go
+  step   7200  loss 0.3813  left on validation: error 0.696, angle 0.912  38 ms per step, 3 min to go
+  step   8000  loss 0.3753  left on validation: error 0.688, angle 0.913  38 ms per step, 3 min to go
+  step   8800  loss 0.3759  left on validation: error 0.682, angle 0.912  38 ms per step, 2 min to go
+  step   9600  loss 0.3761  left on validation: error 0.706, angle 0.911  38 ms per step, 2 min to go
+  step  10400  loss 0.3735  left on validation: error 0.682, angle 0.912  38 ms per step, 1 min to go
+  step  11200  loss 0.3747  left on validation: error 0.682, angle 0.911  38 ms per step, 1 min to go
+  step  12000  loss 0.3789  left on validation: error 0.685, angle 0.911  38 ms per step, 0 min to go
+  largest memory use 0.4 GB
+  nefeli    normal  linear 40.60  network +0.54, with trust factors +0.54, in INT8 +0.53  angle 1.421 -> 1.320, with trust factors 1.320
+  nefeli    dark    linear 36.74  network +1.38, with trust factors +1.38, in INT8 +1.38  angle 2.141 -> 1.696, with trust factors 1.696
+  nefeli    faults  linear 39.50  network +0.48, with trust factors +0.48, in INT8 +0.47  angle 1.430 -> 1.325, with trust factors 1.325
+  nefeli    mixed   linear 37.07  network +0.55, with trust factors +0.55, in INT8 +0.54  angle 2.573 -> 2.217, with trust factors 2.217
+saved results\tune\qmcan_32x3_12000steps_angle-0.05_seed0.json
+cnn_32x3_12000steps_angle-0.05_seed0: 80k weights, 158k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+  step    800  loss 0.4921  left on validation: error 0.842, angle 0.945  14 ms per step, 3 min to go
+  step   1600  loss 0.4531  left on validation: error 0.816, angle 0.949  15 ms per step, 3 min to go
+  step   2400  loss 0.4377  left on validation: error 0.768, angle 0.937  15 ms per step, 2 min to go
+  step   3200  loss 0.4256  left on validation: error 0.749, angle 0.933  14 ms per step, 2 min to go
+  step   4000  loss 0.4096  left on validation: error 0.745, angle 0.934  13 ms per step, 2 min to go
+  step   4800  loss 0.4165  left on validation: error 0.729, angle 0.932  13 ms per step, 2 min to go
+  step   5600  loss 0.4113  left on validation: error 0.741, angle 0.936  13 ms per step, 1 min to go
+  step   6400  loss 0.4009  left on validation: error 0.741, angle 0.934  13 ms per step, 1 min to go
+  step   7200  loss 0.4060  left on validation: error 0.737, angle 0.933  13 ms per step, 1 min to go
+  step   8000  loss 0.3998  left on validation: error 0.738, angle 0.935  13 ms per step, 1 min to go
+  step   8800  loss 0.4002  left on validation: error 0.735, angle 0.933  13 ms per step, 1 min to go
+  step   9600  loss 0.4003  left on validation: error 0.732, angle 0.933  13 ms per step, 1 min to go
+  step  10400  loss 0.3971  left on validation: error 0.732, angle 0.933  13 ms per step, 0 min to go
+  step  11200  loss 0.3982  left on validation: error 0.729, angle 0.933  13 ms per step, 0 min to go
+  step  12000  loss 0.4026  left on validation: error 0.731, angle 0.933  13 ms per step, 0 min to go
+  largest memory use 0.4 GB
+  nefeli    normal  linear 40.60  network +0.42, with trust factors +0.42, in INT8 +0.42  angle 1.421 -> 1.338, with trust factors 1.338
+  nefeli    dark    linear 36.74  network +1.10, with trust factors +1.10, in INT8 +1.10  angle 2.141 -> 1.763, with trust factors 1.763
+  nefeli    faults  linear 39.50  network +0.41, with trust factors +0.41, in INT8 +0.40  angle 1.430 -> 1.343, with trust factors 1.343
+  nefeli    mixed   linear 37.07  network +0.43, with trust factors +0.43, in INT8 +0.43  angle 2.573 -> 2.281, with trust factors 2.281
+saved results\tune\cnn_32x3_12000steps_angle-0.05_seed0.json
+qmcan_32x3_12000steps_angle-0.1_seed0: 63k weights, 158k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+  step    800  loss 0.6965  left on validation: error 0.858, angle 0.944  41 ms per step, 8 min to go
+  step   1600  loss 0.6275  left on validation: error 0.756, angle 0.934  37 ms per step, 6 min to go
+  step   2400  loss 0.6006  left on validation: error 0.733, angle 0.928  38 ms per step, 6 min to go
+  step   3200  loss 0.5847  left on validation: error 0.715, angle 0.922  38 ms per step, 6 min to go
+  step   4000  loss 0.5609  left on validation: error 0.709, angle 0.917  38 ms per step, 5 min to go
+  step   4800  loss 0.5731  left on validation: error 0.720, angle 0.918  37 ms per step, 4 min to go
+  step   5600  loss 0.5643  left on validation: error 0.708, angle 0.918  38 ms per step, 4 min to go
+  step   6400  loss 0.5495  left on validation: error 0.709, angle 0.915  38 ms per step, 4 min to go
+  step   7200  loss 0.5551  left on validation: error 0.699, angle 0.912  38 ms per step, 3 min to go
+  step   8000  loss 0.5474  left on validation: error 0.695, angle 0.911  37 ms per step, 2 min to go
+  step   8800  loss 0.5484  left on validation: error 0.687, angle 0.912  38 ms per step, 2 min to go
+  step   9600  loss 0.5496  left on validation: error 0.695, angle 0.911  38 ms per step, 2 min to go
+  step  10400  loss 0.5449  left on validation: error 0.688, angle 0.911  38 ms per step, 1 min to go
+  step  11200  loss 0.5480  left on validation: error 0.687, angle 0.911  37 ms per step, 0 min to go
+  step  12000  loss 0.5560  left on validation: error 0.690, angle 0.911  38 ms per step, 0 min to go
+  largest memory use 0.4 GB
+  nefeli    normal  linear 40.60  network +0.52, with trust factors +0.52, in INT8 +0.51  angle 1.421 -> 1.322, with trust factors 1.322
+  nefeli    dark    linear 36.74  network +1.38, with trust factors +1.38, in INT8 +1.38  angle 2.141 -> 1.698, with trust factors 1.698
+  nefeli    faults  linear 39.50  network +0.47, with trust factors +0.47, in INT8 +0.47  angle 1.430 -> 1.327, with trust factors 1.327
+  nefeli    mixed   linear 37.07  network +0.52, with trust factors +0.52, in INT8 +0.51  angle 2.573 -> 2.220, with trust factors 2.220
+saved results\tune\qmcan_32x3_12000steps_angle-0.1_seed0.json
+cnn_32x3_12000steps_angle-0.1_seed0: 80k weights, 158k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+  step    800  loss 0.7041  left on validation: error 0.886, angle 0.949  15 ms per step, 3 min to go
+  step   1600  loss 0.6528  left on validation: error 0.837, angle 0.947  14 ms per step, 3 min to go
+  step   2400  loss 0.6266  left on validation: error 0.806, angle 0.939  14 ms per step, 2 min to go
+  step   3200  loss 0.6130  left on validation: error 0.795, angle 0.937  14 ms per step, 2 min to go
+  step   4000  loss 0.5902  left on validation: error 0.783, angle 0.932  14 ms per step, 2 min to go
+  step   4800  loss 0.6036  left on validation: error 0.771, angle 0.931  13 ms per step, 2 min to go
+  step   5600  loss 0.5939  left on validation: error 0.767, angle 0.933  13 ms per step, 1 min to go
+  step   6400  loss 0.5785  left on validation: error 0.777, angle 0.935  13 ms per step, 1 min to go
+  step   7200  loss 0.5844  left on validation: error 0.751, angle 0.932  13 ms per step, 1 min to go
+  step   8000  loss 0.5767  left on validation: error 0.754, angle 0.932  12 ms per step, 1 min to go
+  step   8800  loss 0.5780  left on validation: error 0.751, angle 0.932  12 ms per step, 1 min to go
+  step   9600  loss 0.5791  left on validation: error 0.750, angle 0.932  12 ms per step, 0 min to go
+  step  10400  loss 0.5740  left on validation: error 0.745, angle 0.930  13 ms per step, 0 min to go
+  step  11200  loss 0.5771  left on validation: error 0.745, angle 0.931  13 ms per step, 0 min to go
+  step  12000  loss 0.5856  left on validation: error 0.745, angle 0.930  13 ms per step, 0 min to go
+  largest memory use 0.4 GB
+  nefeli    normal  linear 40.60  network +0.40, with trust factors +0.40, in INT8 +0.39  angle 1.421 -> 1.343, with trust factors 1.343
+  nefeli    dark    linear 36.74  network +1.08, with trust factors +1.08, in INT8 +1.08  angle 2.141 -> 1.763, with trust factors 1.763
+  nefeli    faults  linear 39.50  network +0.35, with trust factors +0.35, in INT8 +0.35  angle 1.430 -> 1.347, with trust factors 1.347
+  nefeli    mixed   linear 37.07  network +0.41, with trust factors +0.41, in INT8 +0.41  angle 2.573 -> 2.269, with trust factors 2.269
+saved results\tune\cnn_32x3_12000steps_angle-0.1_seed0.json
+qmcan_32x3_12000steps_angle-0.2_seed0: 63k weights, 158k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+  step    800  loss 1.1151  left on validation: error 0.903, angle 0.949  37 ms per step, 7 min to go
+  step   1600  loss 1.0137  left on validation: error 0.783, angle 0.932  38 ms per step, 7 min to go
+  step   2400  loss 0.9707  left on validation: error 0.747, angle 0.927  37 ms per step, 6 min to go
+  step   3200  loss 0.9456  left on validation: error 0.736, angle 0.921  37 ms per step, 5 min to go
+  step   4000  loss 0.9078  left on validation: error 0.723, angle 0.916  37 ms per step, 5 min to go
+  step   4800  loss 0.9332  left on validation: error 0.738, angle 0.917  38 ms per step, 5 min to go
+  step   5600  loss 0.9180  left on validation: error 0.726, angle 0.919  37 ms per step, 4 min to go
+  step   6400  loss 0.8953  left on validation: error 0.721, angle 0.917  37 ms per step, 3 min to go
+  step   7200  loss 0.9024  left on validation: error 0.715, angle 0.914  37 ms per step, 3 min to go
+  step   8000  loss 0.8912  left on validation: error 0.715, angle 0.912  37 ms per step, 2 min to go
+  step   8800  loss 0.8931  left on validation: error 0.705, angle 0.913  37 ms per step, 2 min to go
+  step   9600  loss 0.8964  left on validation: error 0.713, angle 0.912  38 ms per step, 2 min to go
+  step  10400  loss 0.8871  left on validation: error 0.699, angle 0.912  38 ms per step, 1 min to go
+  step  11200  loss 0.8940  left on validation: error 0.701, angle 0.912  38 ms per step, 1 min to go
+  step  12000  loss 0.9100  left on validation: error 0.703, angle 0.912  38 ms per step, 0 min to go
+  largest memory use 0.4 GB
+  nefeli    normal  linear 40.60  network +0.49, with trust factors +0.49, in INT8 +0.48  angle 1.421 -> 1.326, with trust factors 1.326
+  nefeli    dark    linear 36.74  network +1.35, with trust factors +1.35, in INT8 +1.34  angle 2.141 -> 1.701, with trust factors 1.701
+  nefeli    faults  linear 39.50  network +0.44, with trust factors +0.44, in INT8 +0.44  angle 1.430 -> 1.331, with trust factors 1.331
+  nefeli    mixed   linear 37.07  network +0.52, with trust factors +0.52, in INT8 +0.51  angle 2.573 -> 2.212, with trust factors 2.212
+saved results\tune\qmcan_32x3_12000steps_angle-0.2_seed0.json
+cnn_32x3_12000steps_angle-0.2_seed0: 80k weights, 158k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+  step    800  loss 1.1258  left on validation: error 0.913, angle 0.950  12 ms per step, 2 min to go
+  step   1600  loss 1.0477  left on validation: error 0.862, angle 0.944  11 ms per step, 2 min to go
+  step   2400  loss 1.0043  left on validation: error 0.813, angle 0.935  11 ms per step, 2 min to go
+  step   3200  loss 0.9793  left on validation: error 0.799, angle 0.933  11 ms per step, 2 min to go
+  step   4000  loss 0.9419  left on validation: error 0.795, angle 0.932  12 ms per step, 2 min to go
+  step   4800  loss 0.9681  left on validation: error 0.776, angle 0.928  13 ms per step, 2 min to go
+  step   5600  loss 0.9532  left on validation: error 0.771, angle 0.927  13 ms per step, 1 min to go
+  step   6400  loss 0.9298  left on validation: error 0.805, angle 0.933  13 ms per step, 1 min to go
+  step   7200  loss 0.9373  left on validation: error 0.763, angle 0.929  13 ms per step, 1 min to go
+  step   8000  loss 0.9266  left on validation: error 0.754, angle 0.926  13 ms per step, 1 min to go
+  step   8800  loss 0.9287  left on validation: error 0.756, angle 0.927  13 ms per step, 1 min to go
+  step   9600  loss 0.9320  left on validation: error 0.753, angle 0.928  13 ms per step, 1 min to go
+  step  10400  loss 0.9221  left on validation: error 0.749, angle 0.925  13 ms per step, 0 min to go
+  step  11200  loss 0.9294  left on validation: error 0.749, angle 0.925  13 ms per step, 0 min to go
+  step  12000  loss 0.9455  left on validation: error 0.752, angle 0.925  13 ms per step, 0 min to go
+  largest memory use 0.4 GB
+  nefeli    normal  linear 40.60  network +0.35, with trust factors +0.35, in INT8 +0.35  angle 1.421 -> 1.351, with trust factors 1.351
+  nefeli    dark    linear 36.74  network +1.10, with trust factors +1.10, in INT8 +1.10  angle 2.141 -> 1.747, with trust factors 1.747
+  nefeli    faults  linear 39.50  network +0.32, with trust factors +0.32, in INT8 +0.32  angle 1.430 -> 1.353, with trust factors 1.353
+  nefeli    mixed   linear 37.07  network +0.42, with trust factors +0.42, in INT8 +0.42  angle 2.573 -> 2.241, with trust factors 2.241
+saved results\tune\cnn_32x3_12000steps_angle-0.2_seed0.json
+
+Change against the linear stage on the validation scene, mean over the four kinds of noise
+
+| weight of the angle | network | PSNR with trust factors, dB | angle with trust factors, degrees | PSNR without, dB | angle without, degrees |
+|---------------------|---------|-----------------------------|-----------------------------------|------------------|------------------------|
+| 0.0                 | qmcan   | +0.770                      | -0.2421                           | +0.770           | -0.2421                |
+| 0.0                 | cnn     | +0.620                      | -0.2053                           | +0.620           | -0.2054                |
+| 0.02                | qmcan   | +0.761                      | -0.2502                           | +0.761           | -0.2502                |
+| 0.02                | cnn     | +0.601                      | -0.2046                           | +0.601           | -0.2046                |
+| 0.05                | qmcan   | +0.737                      | -0.2516                           | +0.737           | -0.2516                |
+| 0.05                | cnn     | +0.591                      | -0.2102                           | +0.591           | -0.2102                |
+| 0.1                 | qmcan   | +0.723                      | -0.2492                           | +0.723           | -0.2492                |
+| 0.1                 | cnn     | +0.560                      | -0.2107                           | +0.560           | -0.2107                |
+| 0.2                 | qmcan   | +0.700                      | -0.2488                           | +0.700           | -0.2488                |
+| 0.2                 | cnn     | +0.550                      | -0.2181                           | +0.550           | -0.2181                |
+
+Chosen: weight 0.05  (PSNR -0.031 dB and angle -0.0072 degrees against weight 0.0)
+saved results\tune\choice.json
