@@ -1,0 +1,287 @@
+{
+ "qmcan 32 x 3": {
+  "kmacs": 158.3,
+  "ms": 8.865,
+  "gain": 0.6214,
+  "cases": {
+   "potsdam normal": [
+    0.13
+   ],
+   "potsdam dark": [
+    0.988
+   ],
+   "potsdam faults": [
+    0.143
+   ],
+   "potsdam mixed": [
+    1.006
+   ],
+   "botswana normal": [
+    0.514
+   ],
+   "botswana dark": [
+    1.244
+   ],
+   "botswana faults": [
+    0.502
+   ],
+   "botswana mixed": [
+    0.444
+   ]
+  },
+  "cnn_same_operations": 0.4832,
+  "cnn_same_time": NaN
+ },
+ "qmcan 48 x 4": {
+  "kmacs": 374.7,
+  "ms": 11.377,
+  "gain": 0.6899,
+  "cases": {
+   "potsdam normal": [
+    0.124
+   ],
+   "potsdam dark": [
+    1.067
+   ],
+   "potsdam faults": [
+    0.188
+   ],
+   "potsdam mixed": [
+    1.128
+   ],
+   "botswana normal": [
+    0.554
+   ],
+   "botswana dark": [
+    1.327
+   ],
+   "botswana faults": [
+    0.594
+   ],
+   "botswana mixed": [
+    0.537
+   ]
+  },
+  "cnn_same_operations": 0.5564,
+  "cnn_same_time": NaN
+ },
+ "qmcan 64 x 6": {
+  "kmacs": 849.4,
+  "ms": 16.059,
+  "gain": 0.7659,
+  "cases": {
+   "potsdam normal": [
+    0.237
+   ],
+   "potsdam dark": [
+    1.157
+   ],
+   "potsdam faults": [
+    0.261
+   ],
+   "potsdam mixed": [
+    1.143
+   ],
+   "botswana normal": [
+    0.592
+   ],
+   "botswana dark": [
+    1.426
+   ],
+   "botswana faults": [
+    0.671
+   ],
+   "botswana mixed": [
+    0.64
+   ]
+  },
+  "cnn_same_operations": 0.5752,
+  "cnn_same_time": NaN
+ },
+ "cnn 32 x 7 layers": {
+  "kmacs": 157.5,
+  "ms": 1.863,
+  "gain": 0.4828,
+  "cases": {
+   "potsdam normal": [
+    0.042
+   ],
+   "potsdam dark": [
+    0.778
+   ],
+   "potsdam faults": [
+    0.077
+   ],
+   "potsdam mixed": [
+    1.014
+   ],
+   "botswana normal": [
+    0.353
+   ],
+   "botswana dark": [
+    0.916
+   ],
+   "botswana faults": [
+    0.372
+   ],
+   "botswana mixed": [
+    0.31
+   ]
+  }
+ },
+ "cnn 48 x 9 layers": {
+  "kmacs": 415.9,
+  "ms": 2.133,
+  "gain": 0.5652,
+  "cases": {
+   "potsdam normal": [
+    0.115
+   ],
+   "potsdam dark": [
+    0.845
+   ],
+   "potsdam faults": [
+    0.13
+   ],
+   "potsdam mixed": [
+    1.107
+   ],
+   "botswana normal": [
+    0.41
+   ],
+   "botswana dark": [
+    1.011
+   ],
+   "botswana faults": [
+    0.491
+   ],
+   "botswana mixed": [
+    0.413
+   ]
+  }
+ },
+ "cnn 64 x 11 layers": {
+  "kmacs": 867.7,
+  "ms": 2.516,
+  "gain": 0.5755,
+  "cases": {
+   "potsdam normal": [
+    0.144
+   ],
+   "potsdam dark": [
+    0.872
+   ],
+   "potsdam faults": [
+    0.124
+   ],
+   "potsdam mixed": [
+    1.045
+   ],
+   "botswana normal": [
+    0.42
+   ],
+   "botswana dark": [
+    1.028
+   ],
+   "botswana faults": [
+    0.506
+   ],
+   "botswana mixed": [
+    0.465
+   ]
+  }
+ },
+ "cnn 96 x 12 layers": {
+  "kmacs": 2075.6,
+  "ms": 2.852,
+  "gain": 0.6061,
+  "cases": {
+   "potsdam normal": [
+    0.142
+   ],
+   "potsdam dark": [
+    0.905
+   ],
+   "potsdam faults": [
+    0.133
+   ],
+   "potsdam mixed": [
+    1.188
+   ],
+   "botswana normal": [
+    0.456
+   ],
+   "botswana dark": [
+    1.074
+   ],
+   "botswana faults": [
+    0.506
+   ],
+   "botswana mixed": [
+    0.445
+   ]
+  }
+ },
+ "cnn 128 x 12 layers": {
+  "kmacs": 3652.1,
+  "ms": 3.882,
+  "gain": 0.6166,
+  "cases": {
+   "potsdam normal": [
+    0.191
+   ],
+   "potsdam dark": [
+    0.945
+   ],
+   "potsdam faults": [
+    0.158
+   ],
+   "potsdam mixed": [
+    1.106
+   ],
+   "botswana normal": [
+    0.457
+   ],
+   "botswana dark": [
+    1.086
+   ],
+   "botswana faults": [
+    0.525
+   ],
+   "botswana mixed": [
+    0.465
+   ]
+  }
+ },
+ "cnn 192 x 12 layers": {
+  "kmacs": 8132.3,
+  "ms": 7.89,
+  "gain": 0.634,
+  "cases": {
+   "potsdam normal": [
+    0.191
+   ],
+   "potsdam dark": [
+    0.937
+   ],
+   "potsdam faults": [
+    0.15
+   ],
+   "potsdam mixed": [
+    1.16
+   ],
+   "botswana normal": [
+    0.465
+   ],
+   "botswana dark": [
+    1.143
+   ],
+   "botswana faults": [
+    0.547
+   ],
+   "botswana mixed": [
+    0.479
+   ]
+  }
+ }
+}
