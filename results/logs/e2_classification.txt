@@ -62,3 +62,46 @@ Mean accuracy over classes in %, mean and spread of the splits.
 | botswana     | dark   | 71.9 ± 4.8 | 77.8 ± 3.6 | 84.5 ± 2.8 | +5.9 ± 1.8         |
 | botswana     | mixed  | 74.7 ± 6.0 | 79.8 ± 3.3 | 84.5 ± 2.8 | +5.2 ± 3.4         |
 saved results\e2\classification.json
+
+===== e2_classification   2027-01-01 23:23   code 43fe3c1   
+  indian_pines normal done
+  indian_pines dark done
+  indian_pines mixed, no banding done
+  salinas normal done
+  salinas dark done
+  salinas mixed, no banding done
+  pavia_u normal done
+  pavia_u dark done
+  pavia_u mixed, no banding done
+
+===== e2_classification   2027-01-01 23:59   code 43fe3c1   
+  indian_pines normal done
+  indian_pines dark done
+  indian_pines mixed, no banding done
+  salinas normal done
+  salinas dark done
+  salinas mixed, no banding done
+  pavia_u normal done
+  pavia_u dark done
+  pavia_u mixed, no banding done
+  botswana normal done
+  botswana dark done
+  botswana mixed, no banding done
+
+Mean accuracy over classes in %, mean and spread of the splits.
+
+| scene        | noise             | noisy      | linear     | clean      | linear minus noisy |
+|--------------|-------------------|------------|------------|------------|--------------------|
+| indian_pines | normal            | 50.5 ± 3.0 | 54.6 ± 4.2 | 64.9 ± 4.0 | +4.1 ± 1.7         |
+| indian_pines | dark              | 41.7 ± 2.4 | 43.8 ± 1.9 | 64.9 ± 4.0 | +2.1 ± 1.4         |
+| indian_pines | mixed, no banding | 40.5 ± 4.0 | 51.3 ± 2.8 | 64.9 ± 4.0 | +10.8 ± 3.5        |
+| salinas      | normal            | 90.7 ± 1.3 | 92.8 ± 1.4 | 93.6 ± 1.6 | +2.1 ± 0.3         |
+| salinas      | dark              | 86.1 ± 1.5 | 89.6 ± 1.5 | 93.6 ± 1.6 | +3.6 ± 0.4         |
+| salinas      | mixed, no banding | 86.8 ± 1.6 | 91.3 ± 1.8 | 93.6 ± 1.6 | +4.5 ± 1.5         |
+| pavia_u      | normal            | 83.3 ± 1.0 | 84.8 ± 1.0 | 88.8 ± 0.8 | +1.6 ± 0.3         |
+| pavia_u      | dark              | 74.0 ± 0.9 | 79.2 ± 1.3 | 88.8 ± 0.8 | +5.2 ± 1.0         |
+| pavia_u      | mixed, no banding | 77.5 ± 0.9 | 82.4 ± 1.2 | 88.8 ± 0.8 | +4.9 ± 1.8         |
+| botswana     | normal            | 81.4 ± 4.4 | 81.9 ± 3.5 | 84.5 ± 2.8 | +0.5 ± 3.9         |
+| botswana     | dark              | 71.9 ± 4.8 | 77.8 ± 3.6 | 84.5 ± 2.8 | +5.9 ± 1.8         |
+| botswana     | mixed, no banding | 75.6 ± 4.2 | 82.4 ± 3.2 | 84.5 ± 2.8 | +6.8 ± 1.8         |
+saved results\e2\classification.json
