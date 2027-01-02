@@ -109,3 +109,45 @@ Gain over the linear stage in dB, with trust factors.
 | qmcan_64x6_30000steps_without-coarse   | 1    | +0.33          | +1.19        | +0.27          | +1.03         | +0.61           | +1.45         | +0.71           | +0.66          | +0.783 |
 | qmcan_64x6_30000steps_without-spectral | 1    | +0.30          | +1.24        | +0.28          | +1.47         | +0.62           | +1.47         | +0.72           | +0.67          | +0.846 |
 | qmcan_64x6_30000steps_without-window   | 1    | +0.19          | +1.04        | +0.18          | +1.08         | +0.52           | +1.25         | +0.56           | +0.55          | +0.671 |
+
+===== e6_full   2027-01-02 11:31   code f037a0d   --preset full --seeds 0
+qmcan_64x6_30000steps_seed0: result exists
+qmcan_64x6_30000steps_conditioned-False_seed0: 391k weights, 849k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+  step   2000  loss 0.2435  left on validation: error 0.696, angle 0.921  111 ms per step, 52 min to go
+  step   4000  loss 0.2097  left on validation: error 0.684, angle 0.915  111 ms per step, 48 min to go
+  step   6000  loss 0.2002  left on validation: error 0.646, angle 0.908  111 ms per step, 45 min to go
+  step   8000  loss 0.1948  left on validation: error 0.652, angle 0.906  111 ms per step, 41 min to go
+  step  10000  loss 0.1920  left on validation: error 0.633, angle 0.908  111 ms per step, 37 min to go
+  step  12000  loss 0.1891  left on validation: error 0.635, angle 0.907  111 ms per step, 33 min to go
+  step  14000  loss 0.1860  left on validation: error 0.626, angle 0.907  111 ms per step, 30 min to go
+  step  16000  loss 0.1823  left on validation: error 0.628, angle 0.904  111 ms per step, 26 min to go
+  step  18000  loss 0.1800  left on validation: error 0.621, angle 0.907  111 ms per step, 22 min to go
+  step  20000  loss 0.1794  left on validation: error 0.615, angle 0.906  111 ms per step, 19 min to go
+  step  22000  loss 0.1783  left on validation: error 0.615, angle 0.903  111 ms per step, 15 min to go
+  step  24000  loss 0.1767  left on validation: error 0.613, angle 0.903  111 ms per step, 11 min to go
+  step  26000  loss 0.1765  left on validation: error 0.611, angle 0.905  111 ms per step, 7 min to go
+  step  28000  loss 0.1748  left on validation: error 0.610, angle 0.904  111 ms per step, 4 min to go
+  step  30000  loss 0.1748  left on validation: error 0.610, angle 0.904  111 ms per step, 0 min to go
+  largest memory use 1.4 GB
+  potsdam   normal  linear 44.38  network +0.34, with trust factors +0.34, in INT8 +0.30  angle 0.929 -> 0.909, with trust factors 0.909
+  potsdam   dark    linear 38.46  network +1.26, with trust factors +1.26, in INT8 +1.15  angle 1.573 -> 1.462, with trust factors 1.462
+  potsdam   faults  linear 42.43  network +0.30, with trust factors +0.31, in INT8 +0.29  angle 0.938 -> 0.916, with trust factors 0.916
+  potsdam   mixed   linear 37.09  network +1.05, with trust factors +1.05, in INT8 +1.05  angle 2.952 -> 2.488, with trust factors 2.488
+  botswana  normal  linear 37.28  network +0.59, with trust factors +0.61, in INT8 +0.60  angle 1.103 -> 1.011, with trust factors 1.009
+  botswana  dark    linear 33.68  network +1.39, with trust factors +1.39, in INT8 +1.37  angle 1.673 -> 1.381, with trust factors 1.380
+  botswana  faults  linear 36.44  network +0.69, with trust factors +0.71, in INT8 +0.70  angle 1.111 -> 1.018, with trust factors 1.016
+  botswana  mixed   linear 34.40  network +0.67, with trust factors +0.68, in INT8 +0.67  angle 1.636 -> 1.456, with trust factors 1.456
+saved results\e4\qmcan_64x6_30000steps_conditioned-False_seed0.json
+qmcan_64x6_30000steps_kind-relu_seed0: 391k weights, 849k multiply-adds per pixel, 66 training scenes x noise mixtures, on cuda
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\IIRS-006-experiments\experiments\e6_parts.py", line 26, in <module>
+    run(replace(o, **VARIANTS[v]), replace(plan, seed=seed), "smoke" if a.preset == "smoke" else "e4", train_scenes, val_scenes, test_scenes)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\IIRS-006-experiments\experiments\e4_attention.py", line 39, in run
+    net = train(o, plan, folders, bank(val_scenes, 1, shape=True), name, start_from=start_from)
+  File "D:\IIRS-006-experiments\iirs\training.py", line 180, in train
+    raise RuntimeError("The loss is not a number any more. Please push the log.")
+RuntimeError: The loss is not a number any more. Please push the log.
+
