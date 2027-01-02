@@ -118,3 +118,125 @@ Bits per value (12 before compression). 'sent' = cleaned + mask + 2% raw tiles.
 | botswana     | faults | 9.61  | 5.88   | 7.48  | 6.08 | 37%   |
 | botswana     | mixed  | 10.07 | 6.77   | 7.48  | 6.98 | 31%   |
 saved results\e1\compression.json
+
+===== e1_compression   2027-01-02 07:09   code 6dd5d74   --net qmcan_64x6_30000steps_seed0
+  indian_pines normal done
+  indian_pines dark done
+  indian_pines faults done
+  indian_pines mixed done
+  salinas normal done
+  salinas dark done
+  salinas faults done
+  salinas mixed done
+  pavia_u normal done
+  pavia_u dark done
+  pavia_u faults done
+  pavia_u mixed done
+  potsdam normal done
+  potsdam dark done
+  potsdam faults done
+  potsdam mixed done
+  pavia_c normal done
+  pavia_c dark done
+  pavia_c faults done
+  pavia_c mixed done
+  ksc normal done
+  ksc dark done
+  ksc faults done
+  ksc mixed done
+  cuprite normal done
+  cuprite dark done
+  cuprite faults done
+  cuprite mixed done
+  dc_mall normal done
+  dc_mall dark done
+  dc_mall faults done
+  dc_mall mixed done
+  dioni normal done
+  dioni dark done
+  dioni faults done
+  dioni mixed done
+  loukia normal done
+  loukia dark done
+  loukia faults done
+  loukia mixed done
+  erato normal done
+  erato dark done
+  erato faults done
+  erato mixed done
+  nefeli normal done
+  nefeli dark done
+  nefeli faults done
+  nefeli mixed done
+  kirki normal done
+  kirki dark done
+  kirki faults done
+  kirki mixed done
+  botswana normal done
+  botswana dark done
+  botswana faults done
+  botswana mixed done
+
+Bits per value (12 before compression). 'sent' = cleaned + mask + 2% raw tiles.
+
+| scene          | noise  | noisy | linear | clean | network | sent | saved |
+|----------------|--------|-------|--------|-------|---------|------|-------|
+| indian_pines * | normal | 9.67  | 6.66   | 6.81  | 6.42    | 6.62 | 32%   |
+| indian_pines * | dark   | 11.14 | 7.05   | 6.81  | 6.84    | 7.06 | 37%   |
+| indian_pines * | faults | 9.75  | 6.63   | 6.81  | 6.39    | 6.59 | 32%   |
+| indian_pines * | mixed  | 10.42 | 7.74   | 6.81  | 6.90    | 7.12 | 32%   |
+| salinas *      | normal | 9.04  | 5.69   | 6.25  | 5.52    | 5.70 | 37%   |
+| salinas *      | dark   | 10.60 | 5.49   | 6.25  | 5.05    | 5.26 | 50%   |
+| salinas *      | faults | 9.16  | 5.66   | 6.25  | 5.49    | 5.67 | 38%   |
+| salinas *      | mixed  | 9.86  | 6.97   | 6.25  | 6.53    | 6.74 | 32%   |
+| pavia_u *      | normal | 8.22  | 5.22   | 6.28  | 5.21    | 5.37 | 35%   |
+| pavia_u *      | dark   | 9.67  | 5.12   | 6.28  | 5.14    | 5.33 | 45%   |
+| pavia_u *      | faults | 8.36  | 5.22   | 6.28  | 5.21    | 5.38 | 36%   |
+| pavia_u *      | mixed  | 9.00  | 6.12   | 6.28  | 6.10    | 6.29 | 30%   |
+| potsdam        | normal | 8.56  | 5.82   | 6.13  | 5.78    | 5.95 | 31%   |
+| potsdam        | dark   | 10.13 | 5.91   | 6.13  | 5.75    | 5.96 | 41%   |
+| potsdam        | faults | 8.70  | 5.80   | 6.13  | 5.75    | 5.93 | 32%   |
+| potsdam        | mixed  | 9.38  | 6.88   | 6.13  | 6.50    | 6.70 | 29%   |
+| pavia_c *      | normal | 8.05  | 5.12   | 6.25  | 5.11    | 5.27 | 35%   |
+| pavia_c *      | dark   | 9.44  | 4.99   | 6.25  | 4.99    | 5.18 | 45%   |
+| pavia_c *      | faults | 8.18  | 5.11   | 6.25  | 5.10    | 5.27 | 36%   |
+| pavia_c *      | mixed  | 8.79  | 5.70   | 6.25  | 5.69    | 5.88 | 33%   |
+| ksc *          | normal | 8.27  | 4.99   | 6.26  | 4.88    | 5.05 | 39%   |
+| ksc *          | dark   | 9.43  | 4.91   | 6.26  | 4.68    | 4.87 | 48%   |
+| ksc *          | faults | 8.42  | 4.98   | 6.26  | 4.86    | 5.03 | 40%   |
+| ksc *          | mixed  | 8.83  | 6.15   | 6.26  | 5.87    | 6.06 | 31%   |
+| cuprite *      | normal | 9.28  | 5.08   | 6.13  | 4.81    | 4.99 | 46%   |
+| cuprite *      | dark   | 10.96 | 4.82   | 6.13  | 4.35    | 4.57 | 58%   |
+| cuprite *      | faults | 9.39  | 5.05   | 6.13  | 4.77    | 4.96 | 47%   |
+| cuprite *      | mixed  | 10.16 | 7.22   | 6.13  | 6.53    | 6.74 | 34%   |
+| dc_mall *      | normal | 8.39  | 6.04   | 6.40  | 6.00    | 6.17 | 26%   |
+| dc_mall *      | dark   | 9.84  | 5.83   | 6.40  | 5.67    | 5.86 | 40%   |
+| dc_mall *      | faults | 8.53  | 6.03   | 6.40  | 5.99    | 6.16 | 28%   |
+| dc_mall *      | mixed  | 9.13  | 6.43   | 6.40  | 6.36    | 6.55 | 28%   |
+| dioni *        | normal | 8.30  | 4.81   | 6.04  | 4.55    | 4.71 | 43%   |
+| dioni *        | dark   | 9.65  | 4.52   | 6.04  | 4.08    | 4.27 | 56%   |
+| dioni *        | faults | 8.45  | 4.78   | 6.04  | 4.52    | 4.69 | 44%   |
+| dioni *        | mixed  | 8.95  | 5.62   | 6.04  | 5.32    | 5.50 | 39%   |
+| loukia *       | normal | 8.94  | 5.69   | 6.79  | 5.48    | 5.66 | 37%   |
+| loukia *       | dark   | 10.22 | 5.54   | 6.79  | 5.22    | 5.43 | 47%   |
+| loukia *       | faults | 9.08  | 5.66   | 6.79  | 5.45    | 5.63 | 38%   |
+| loukia *       | mixed  | 9.54  | 6.57   | 6.79  | 6.30    | 6.50 | 32%   |
+| erato *        | normal | 8.76  | 5.35   | 6.52  | 5.13    | 5.31 | 39%   |
+| erato *        | dark   | 10.06 | 5.07   | 6.52  | 4.68    | 4.88 | 51%   |
+| erato *        | faults | 8.90  | 5.33   | 6.52  | 5.10    | 5.28 | 41%   |
+| erato *        | mixed  | 9.38  | 6.10   | 6.52  | 5.84    | 6.04 | 36%   |
+| nefeli         | normal | 8.79  | 5.73   | 6.70  | 5.53    | 5.71 | 35%   |
+| nefeli         | dark   | 10.03 | 5.52   | 6.70  | 5.20    | 5.40 | 46%   |
+| nefeli         | faults | 8.93  | 5.71   | 6.70  | 5.50    | 5.69 | 36%   |
+| nefeli         | mixed  | 9.38  | 6.50   | 6.70  | 6.19    | 6.39 | 32%   |
+| kirki *        | normal | 8.79  | 5.32   | 6.51  | 5.06    | 5.24 | 40%   |
+| kirki *        | dark   | 10.16 | 4.95   | 6.51  | 4.44    | 4.64 | 54%   |
+| kirki *        | faults | 8.93  | 5.29   | 6.51  | 5.03    | 5.21 | 42%   |
+| kirki *        | mixed  | 9.45  | 6.05   | 6.51  | 5.70    | 5.90 | 38%   |
+| botswana       | normal | 9.49  | 5.89   | 7.48  | 5.65    | 5.84 | 38%   |
+| botswana       | dark   | 10.74 | 5.61   | 7.48  | 5.22    | 5.43 | 49%   |
+| botswana       | faults | 9.61  | 5.88   | 7.48  | 5.64    | 5.83 | 39%   |
+| botswana       | mixed  | 10.07 | 6.77   | 7.48  | 6.35    | 6.56 | 35%   |
+
+* The network was trained on this scene, so its result here is too good.
+saved results\e1\compression_network.json
